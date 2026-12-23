@@ -38,9 +38,14 @@ jobs:
           fi
 
       - name: Build for GitHub Pages
-        env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run build
+        run: |
+          REPO_NAME="$(echo "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')"
+          case "$REPO_NAME" in
+            *.github.io) export VITE_BASE_PATH="/" ;;
+            *) export VITE_BASE_PATH="/${{ github.event.repository.name }}/" ;;
+          esac
+          echo "Using VITE_BASE_PATH=$VITE_BASE_PATH"
+          npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
