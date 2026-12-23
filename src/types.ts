@@ -8,6 +8,7 @@ export type StoreCategoryFilter =
   | 'chain_women'
   | 'bracelet_kangan'
   | 'earring_nosepin'
+  | 'silver_payal'
   | 'silver_essentials';
 export type FranchiseTier = 'direct' | 'pickup' | 'city' | 'district' | 'state';
 export type OrderStatus = 'confirmed' | 'preparing' | 'ready_pickup' | 'delivered' | 'cancelled';

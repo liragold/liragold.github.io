@@ -103,6 +103,7 @@ export function StoreView({
       chain_women: 0,
       bracelet_kangan: 0,
       earring_nosepin: 0,
+      silver_payal: 0,
       silver_essentials: 0,
     };
     for (const item of STORE_CATEGORY_FILTERS) {

@@ -14,8 +14,18 @@ import imgSilverWatch from '../assets/images/product_silver_watch_1797967473760.
 import imgSilverBottle from '../assets/images/product_silver_bottle_1797967474948.jpg';
 import imgSilverPen from '../assets/images/product_silver_pen_1797967497562.jpg';
 import imgSilverPayal from '../assets/images/product_silver_payal_anklet_1797958746461.jpg';
+import imgSilverPayalBridal from '../assets/images/silver_payal_bridal_1798038435130.jpg';
+import imgSilverPayalDaily from '../assets/images/silver_payal_daily_1798038440723.jpg';
+import imgSilverPayalKorean from '../assets/images/silver_payal_korean_1798038434149.jpg';
 import imgSilverBichiya from '../assets/images/product_silver_bichiya_1797967499898.jpg';
 import imgSilverThali from '../assets/images/product_silver_pooja_thali_1797958746773.jpg';
+import imgGoldChudi from '../assets/images/gold_chudi_set_1798038162544.jpg';
+import imgWomenRopeChain from '../assets/images/women_rope_chain_1798038162787.jpg';
+import imgWomenCharmBracelet from '../assets/images/women_charm_bracelet_1798038162211.jpg';
+import imgMensGoldRing9k from '../assets/images/mens_gold_ring_9k_1798038162379.jpg';
+import imgWomensClassicRing from '../assets/images/womens_classic_ring_18k_1798038180195.jpg';
+import imgSilverWatchWomen from '../assets/images/silver_watch_women_1798038182756.jpg';
+import imgSilverRingUnisex from '../assets/images/silver_ring_unisex_1798038183855.jpg';
 
 export const METAL_RATES = {
   gold9k: 3010,
@@ -210,7 +220,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Traditional four-piece faceted 22K gold chudi set crafted for weddings and daily stacking with smooth rounded inner edges.',
     dimensions: 'Set of 4 · Sizes 2.2 / 2.4 / 2.6 / 2.8',
-    motif: 'bangle',
+    image: imgGoldChudi,
     productType: 'bangle',
     inStock: true,
     tag: 'Chudi',
@@ -252,7 +262,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Graceful fine-twisted 22K gold chain built for solo wear or pairing with lotus and mangalsutra pendants.',
     dimensions: 'Length 46 cm · S-hook clasp',
-    motif: 'chain',
+    image: imgWomenRopeChain,
     productType: 'chain',
     inStock: true,
     tag: 'Chain · Women',
@@ -294,7 +304,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Slim articulated 14K gold bracelet accented with diamond-cut oval links and adjustable extender ring.',
     dimensions: 'Length 17.5–19.5 cm · Lightweight',
-    motif: 'bracelet',
+    image: imgWomenCharmBracelet,
     productType: 'bracelet',
     inStock: true,
     tag: 'Bracelet · Women',
@@ -334,9 +344,9 @@ export const PRODUCTS: JewelleryProduct[] = [
     metalRatePerG: METAL_RATES.gold9k,
     makingChargePct: FLAT_MAKING_PCT,
     description:
-      'Minimalist comfort-fit men’s band crafted in durable 9K (375) real gold—an ideal starter gift and quick 2× Making cap activation piece.',
+      'Minimalist comfort-fit men’s band crafted in durable 9K (375) real gold with brushed satin center and polished bevelled edges.',
     dimensions: 'Width 5 mm · Sizes 16–24',
-    motif: 'ring',
+    image: imgMensGoldRing9k,
     productType: 'ring',
     inStock: true,
     tag: 'Ring · Men',
@@ -357,7 +367,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Refined scalloped 18K gold ring for women designed for everyday wear, festive gifting, and effortless stacking.',
     dimensions: 'Sizes 10–18 · Polished shank',
-    motif: 'ring',
+    image: imgWomensClassicRing,
     productType: 'ring',
     inStock: true,
     tag: 'Ring · Women',
@@ -376,7 +386,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     metalRatePerG: METAL_RATES.gold9k,
     makingChargePct: FLAT_MAKING_PCT,
     description:
-      'Accessible 9K (375) real gold medallion embossed with a frosted lotus motif—built for everyday wear and starter cap activation.',
+      'Accessible 9K (375) real gold medallion embossed with a frosted lotus motif—crafted for everyday wear and meaningful festive gifting.',
     dimensions: 'Diameter 22 mm · Bail fits 3 mm chain',
     image: imgGoldCoin,
     productType: 'pendant',
@@ -420,7 +430,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Slender 925 sterling silver bracelet watch for women with mother-of-pearl minimalist dial and rhodium anti-tarnish coat.',
     dimensions: 'Dial 28 mm · Jewellery clasp',
-    motif: 'watch',
+    image: imgSilverWatchWomen,
     productType: 'watch',
     inStock: true,
     tag: 'Watch · Women',
@@ -489,6 +499,71 @@ export const PRODUCTS: JewelleryProduct[] = [
     tag: 'Payal',
   },
   {
+    id: 'silver-dulhan-ghungroo-payal',
+    sku: 'SK-S925-209',
+    name: 'Rani Dulhan Ghungroo 925 Silver Payal',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Women',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 95.0,
+    netWeightG: 95.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Heavy bridal antique 925 sterling silver payal featuring intricately carved floral links and dense cascading ghungroo bells with reinforced S-hook clasps.',
+    dimensions: 'Length 26.5 cm (pair) · Heavy bridal fit',
+    image: imgSilverPayalBridal,
+    productType: 'payal',
+    collectionStyle: 'heritage',
+    inStock: true,
+    tag: 'Bridal Payal',
+  },
+  {
+    id: 'silver-daily-drop-payal',
+    sku: 'SK-S925-210',
+    name: 'Naina Minimal Daily 925 Silver Payal',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Women',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 28.0,
+    netWeightG: 28.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Lightweight everyday 925 sterling silver chain payal adorned with spaced polished silver drop beads and rhodium anti-tarnish protection for snag-free comfort.',
+    dimensions: 'Length 25.5 cm (pair) · Daily wear',
+    image: imgSilverPayalDaily,
+    productType: 'payal',
+    inStock: true,
+    tag: 'Daily Payal',
+  },
+  {
+    id: 'silver-korean-heart-payal',
+    sku: 'SK-S925-211',
+    name: 'Suhani Korean Heart Charm 925 Silver Payal',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Women',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 20.0,
+    netWeightG: 18.5,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Modern Korean-style double-layered 925 sterling silver anklet delicate enough for casual and festive styling, detailed with tiny polished hearts and freshwater pearls.',
+    dimensions: 'Length 23–26 cm (pair) · Adjustable extender',
+    image: imgSilverPayalKorean,
+    productType: 'payal',
+    collectionStyle: 'korean',
+    inStock: true,
+    tag: 'Korean · Payal',
+  },
+  {
     id: 'silver-bichiya-pair',
     sku: 'SK-S925-208',
     name: 'Suhag 925 Silver Bichiya Pair',
@@ -545,7 +620,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Minimalist comfort-fit band milled from heavy-gauge 925 sterling silver with brushed matte shoulders and rhodium anti-tarnish coat.',
     dimensions: 'Band width 6 mm · Sizes 14–22',
-    motif: 'ring',
+    image: imgSilverRingUnisex,
     productType: 'ring',
     inStock: true,
   },
@@ -560,6 +635,7 @@ export const STORE_CATEGORY_FILTERS: { key: StoreCategoryFilter; label: string }
   { key: 'chain_women', label: 'Chain · Women' },
   { key: 'bracelet_kangan', label: 'Bracelet & Kangan' },
   { key: 'earring_nosepin', label: 'Earrings & Nose Pin' },
+  { key: 'silver_payal', label: 'Silver Payal' },
   { key: 'silver_essentials', label: 'Silver Essentials' },
 ];
 
@@ -586,6 +662,9 @@ export function matchesStoreCategory(
   }
   if (filter === 'earring_nosepin') {
     return product.productType === 'earring' || product.productType === 'nosepin';
+  }
+  if (filter === 'silver_payal') {
+    return product.productType === 'payal';
   }
   if (filter === 'silver_essentials') {
     return product.category === 'silver_925';
