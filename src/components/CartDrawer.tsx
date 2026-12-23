@@ -218,7 +218,7 @@ export function CartDrawer({
               <div className="py-16 text-center space-y-3">
                 <p className="font-display text-2xl text-[#1c1a17]">Your bag is empty</p>
                 <p className="text-sm text-[#5c564b]">
-                  Select any 22K gold, 24K coin, or 925 silver piece to begin your order and activate your lifetime income cap.
+                  Select any BIS-hallmarked gold or 925 sterling silver piece to begin your jewellery order.
                 </p>
               </div>
             ) : step === 'bag' ? (
@@ -256,7 +256,8 @@ export function CartDrawer({
                             </button>
                           </div>
                           <p className="text-xs text-[#5c564b]">
-                            {product.purity} · {product.netWeightG}g · BV {formatINR(price.bvValue)}
+                            {product.purity} · {product.netWeightG}g Net
+                            {isSignedIn ? ` · BV ${formatINR(price.bvValue)}` : ''}
                           </p>
                           <div className="flex items-center justify-between pt-2">
                             <div className="inline-flex items-center border border-[#e4ddd0]">
@@ -293,16 +294,18 @@ export function CartDrawer({
                     <span>Pre-tax Subtotal (incl. {formatINR(totals.making)} Making)</span>
                     <span className="font-mono tabular-nums text-[#1c1a17]">{formatINR(totals.subtotal)}</span>
                   </div>
-                  <div className="flex justify-between text-[#5c564b]">
-                    <span>Making-Only BV (100% of Making)</span>
-                    <span className="font-mono tabular-nums text-[#1c1a17]">{formatINR(totals.bv)}</span>
-                  </div>
+                  {isSignedIn && (
+                    <div className="flex justify-between text-[#5c564b]">
+                      <span>Making-Only BV (100% of Making)</span>
+                      <span className="font-mono tabular-nums text-[#1c1a17]">{formatINR(totals.bv)}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-[#5c564b]">
                     <span>GST (3%)</span>
                     <span className="font-mono tabular-nums text-[#1c1a17]">{formatINR(totals.gst)}</span>
                   </div>
                   <div className="flex justify-between text-[#5c564b]">
-                    <span>Direct Franchise Handover</span>
+                    <span>Studio / Vault Delivery</span>
                     <span className="font-mono tabular-nums text-[#1c1a17]">
                       {deliveryFee === 0 ? 'Free' : formatINR(deliveryFee)}
                     </span>
@@ -311,9 +314,11 @@ export function CartDrawer({
                     <span>Total Payable</span>
                     <span className="font-mono tabular-nums">{formatINR(grandTotal)}</span>
                   </div>
-                  <p className="text-xs text-[#8c661c] pt-1">
-                    Activates {formatINR(totals.capAdded)} Lifetime Cap (2× Making) · {formatINR(totals.dailyCap)} Daily Cap (10%) · {formatINR(totals.bv)} Making BV.
-                  </p>
+                  {isSignedIn && (
+                    <p className="text-xs text-[#8c661c] pt-1">
+                      Activates {formatINR(totals.capAdded)} Lifetime Cap (2× Making) · {formatINR(totals.dailyCap)} Daily Cap (10%) · {formatINR(totals.bv)} Making BV.
+                    </p>
+                  )}
                 </div>
               </div>
             ) : (
@@ -321,7 +326,7 @@ export function CartDrawer({
                 {!isSignedIn && (
                   <div className="bg-[#f5efe2] border border-[#e4ddd0] p-4 flex items-center justify-between gap-4">
                     <p className="text-xs text-[#1c1a17]">
-                      Sign in with Google to save your order and activate your capping ledger.
+                      Sign in with Google to confirm your order and track delivery.
                     </p>
                     <button
                       type="button"
@@ -410,21 +415,23 @@ export function CartDrawer({
                   </div>
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-[#e4ddd0]">
-                  <div className="space-y-1">
-                    <label className="text-xs font-medium text-[#5c564b]">Sponsor ID (Gives 5% Direct Bonus)</label>
-                    <input
-                      type="text"
-                      value={sponsorCode}
-                      onChange={(e) => setSponsorCode(e.target.value)}
-                      placeholder="SK-XXXX"
-                      className="w-full px-3 py-2.5 text-sm font-mono bg-white border border-[#cfc5b3] focus:outline-none focus:border-[#8c661c]"
-                    />
+                {isSignedIn && (
+                  <div className="space-y-2 pt-2 border-t border-[#e4ddd0]">
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-[#5c564b]">Sponsor ID (Optional — 5% Direct Bonus)</label>
+                      <input
+                        type="text"
+                        value={sponsorCode}
+                        onChange={(e) => setSponsorCode(e.target.value)}
+                        placeholder="SK-XXXX"
+                        className="w-full px-3 py-2.5 text-sm font-mono bg-white border border-[#cfc5b3] focus:outline-none focus:border-[#8c661c]"
+                      />
+                    </div>
+                    <p className="text-xs text-[#5c564b]">
+                      Team Matching Placement: <strong className="text-[#1c1a17]">Automatic (Top-to-Bottom, Left-to-Right)</strong> so every member receives equal spillover.
+                    </p>
                   </div>
-                  <p className="text-xs text-[#5c564b]">
-                    Team Matching Placement: <strong className="text-[#1c1a17]">Automatic (Top-to-Bottom, Left-to-Right)</strong> so every member receives equal spillover.
-                  </p>
-                </div>
+                )}
 
                 <div className="space-y-2 pt-2 border-t border-[#e4ddd0]">
                   <label className="text-xs font-medium text-[#5c564b]">Payment Option (Inspect Gold First)</label>

@@ -9,6 +9,7 @@ import {
 interface ProductDetailDrawerProps {
   product: JewelleryProduct | null;
   selectedHub: FranchiseHub | null;
+  isSignedIn: boolean;
   onClose: () => void;
   onAddToBag: (product: JewelleryProduct) => void;
   onChangeHub: () => void;
@@ -17,6 +18,7 @@ interface ProductDetailDrawerProps {
 export function ProductDetailDrawer({
   product,
   selectedHub,
+  isSignedIn,
   onClose,
   onAddToBag,
   onChangeHub,
@@ -83,35 +85,37 @@ export function ProductDetailDrawer({
 
             <p className="text-sm leading-relaxed text-[#5c564b]">{product.description}</p>
 
-            {/* Partner Plan Benefit */}
-            <div className="bg-white border border-[#e4ddd0] p-5 space-y-3">
-              <p className="text-xs font-semibold text-[#8c661c]">
-                Partner Plan Activation (2× Making Cap · Zero-Loss Pool)
-              </p>
-              <div className="grid grid-cols-3 gap-4 text-left">
-                <div>
-                  <p className="text-xs text-[#5c564b]">Life Cap (2× Making)</p>
-                  <p className="font-mono text-base font-semibold tabular-nums text-[#1c1a17]">
-                    +{formatINR(price.capAdded)}
-                  </p>
+            {/* Partner Plan Benefit (visible only after login) */}
+            {isSignedIn && (
+              <div className="bg-white border border-[#e4ddd0] p-5 space-y-3">
+                <p className="text-xs font-semibold text-[#8c661c]">
+                  Member Plan Benefit (2× Making Cap · Zero-Loss Pool)
+                </p>
+                <div className="grid grid-cols-3 gap-4 text-left">
+                  <div>
+                    <p className="text-xs text-[#5c564b]">Life Cap (2× Making)</p>
+                    <p className="font-mono text-base font-semibold tabular-nums text-[#1c1a17]">
+                      +{formatINR(price.capAdded)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#5c564b]">Daily Cap (10%)</p>
+                    <p className="font-mono text-base font-semibold tabular-nums text-[#8c661c]">
+                      +{formatINR(dailyCapAdded)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#5c564b]">Making BV (100%)</p>
+                    <p className="font-mono text-base font-semibold tabular-nums text-[#1c1a17]">
+                      {formatINR(price.bvValue)}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-[#5c564b]">Daily Cap (10%)</p>
-                  <p className="font-mono text-base font-semibold tabular-nums text-[#8c661c]">
-                    +{formatINR(dailyCapAdded)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#5c564b]">Making BV (100%)</p>
-                  <p className="font-mono text-base font-semibold tabular-nums text-[#1c1a17]">
-                    {formatINR(price.bvValue)}
-                  </p>
-                </div>
+                <p className="text-[11px] text-[#5c564b] pt-1 border-t border-[#e4ddd0]">
+                  {formatINR(price.dailyPoolContribution)} goes to Daily Net Making Pool (50%) · Raw gold value is untouched.
+                </p>
               </div>
-              <p className="text-[11px] text-[#5c564b] pt-1 border-t border-[#e4ddd0]">
-                {formatINR(price.dailyPoolContribution)} goes to Daily Net Making Pool (50%) · Raw gold value is untouched.
-              </p>
-            </div>
+            )}
 
             {/* Price Breakdown */}
             <div className="space-y-2.5 text-sm border-t border-[#e4ddd0] pt-5">

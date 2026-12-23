@@ -1,5 +1,9 @@
-import { FranchiseHub, FranchiseTier, JewelleryProduct } from '../types';
+import { FranchiseHub, FranchiseTier, JewelleryProduct, StoreCategoryFilter } from '../types';
 import imgBridalNecklace from '../assets/images/hero_gold_heritage_necklace_1797958744345.jpg';
+import imgKoreanRingMale from '../assets/images/korean_ring_male_1798037418362.jpg';
+import imgKoreanRingFemale from '../assets/images/korean_ring_female_1798037418915.jpg';
+import imgKoreanChainMale from '../assets/images/korean_chain_male_1798037418816.jpg';
+import imgKoreanChainFemale from '../assets/images/korean_chain_female_1798037418483.jpg';
 import imgGoldJhumka from '../assets/images/product_gold_jhumka_earrings_1797958744826.jpg';
 import imgGoldBangles from '../assets/images/product_gold_bangles_pair_1797958746272.jpg';
 import imgGoldChain from '../assets/images/product_gold_chain_1797967473151.jpg';
@@ -56,8 +60,98 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Hand-set polki filigree necklace framed in heirloom 22K yellow gold with fine seed-pearl drops. Ideal for bridal trousseaus and high-value cap activation.',
     dimensions: 'Length 44 cm · Adjustable silk dori',
     image: imgBridalNecklace,
+    productType: 'necklace',
+    collectionStyle: 'heritage',
     inStock: true,
     tag: 'Signature',
+  },
+  {
+    id: 'seoul-matte-mens-ring',
+    sku: 'SK-G18-401',
+    name: 'Seoul Matte Men’s Band Ring (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Men',
+    productType: 'ring',
+    collectionStyle: 'korean',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 5.8,
+    netWeightG: 5.8,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Architectural Korean-style men’s ring crafted in brushed matte 18K champagne gold with crisp bevelled shoulders and a mirror-polished comfort interior.',
+    dimensions: 'Band width 6.5 mm · Sizes 16–24',
+    image: imgKoreanRingMale,
+    inStock: true,
+    tag: 'Korean · Ring',
+  },
+  {
+    id: 'hana-pearl-womens-ring',
+    sku: 'SK-G18-402',
+    name: 'Hana Pearl Twist Women’s Ring (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Women',
+    productType: 'ring',
+    collectionStyle: 'korean',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 3.4,
+    netWeightG: 3.1,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Minimalist Seoul-inspired twisted 18K gold band crowned with a luminous freshwater pearl and bezel-set accent stone for effortless daily elegance.',
+    dimensions: 'Sizes 10–18 · Lightweight stackable',
+    image: imgKoreanRingFemale,
+    inStock: true,
+    tag: 'Korean · Ring',
+  },
+  {
+    id: 'minho-herringbone-mens-chain',
+    sku: 'SK-G14-403',
+    name: 'Minho Sleek Men’s Chain (14K)',
+    category: 'gold_9_18k',
+    categoryLabel: '14K Gold',
+    gender: 'Men',
+    productType: 'chain',
+    collectionStyle: 'korean',
+    purity: '14K (585)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 12.5,
+    netWeightG: 12.5,
+    metalRatePerG: METAL_RATES.gold14k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Modern Korean-style flat herringbone men’s chain in 14K hallmarked gold with fluid satin drape and a seamless minimalist barrel clasp.',
+    dimensions: 'Length 52 cm · Width 4.2 mm',
+    image: imgKoreanChainMale,
+    inStock: true,
+    tag: 'Korean · Chain',
+  },
+  {
+    id: 'sora-clover-womens-chain',
+    sku: 'SK-G18-404',
+    name: 'Sora Clover Layered Women’s Chain (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Women',
+    productType: 'chain',
+    collectionStyle: 'korean',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 7.2,
+    netWeightG: 6.8,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Dainty Korean-style double-strand 18K gold chain pairing a beaded fine cable link with a mother-of-pearl four-leaf clover charm.',
+    dimensions: 'Length 40–45 cm · Adjustable clasp',
+    image: imgKoreanChainFemale,
+    inStock: true,
+    tag: 'Korean · Chain',
   },
   {
     id: 'temple-jhumka-earrings',
@@ -76,6 +170,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Sculpted bell jhumka earrings carved in antique matte 22K gold with subtle ruby-emerald floral crowns and delicate pearl fringe.',
     dimensions: 'Height 4.8 cm · Push-back clasp',
     image: imgGoldJhumka,
+    productType: 'earring',
     inStock: true,
   },
   {
@@ -95,6 +190,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Strong everyday hinged bridal kangan bangles crafted in 18K (750) yellow gold with crisp diamond-cut jaali engraving and reinforced screw lock.',
     dimensions: 'Size 2.4 / 2.6 · Width 11 mm',
     image: imgGoldBangles,
+    productType: 'bangle',
     inStock: true,
     tag: 'Kangan',
   },
@@ -115,6 +211,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Traditional four-piece faceted 22K gold chudi set crafted for weddings and daily stacking with smooth rounded inner edges.',
     dimensions: 'Set of 4 · Sizes 2.2 / 2.4 / 2.6 / 2.8',
     motif: 'bangle',
+    productType: 'bangle',
     inStock: true,
     tag: 'Chudi',
   },
@@ -135,6 +232,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Bold everyday rope-link men’s chain drawn in 14K (585) gold with satin chamfered links and hallmarked lobster clasp.',
     dimensions: 'Length 55 cm · Gauge 3.0 mm',
     image: imgGoldChain,
+    productType: 'chain',
     inStock: true,
     tag: 'Chain · Men',
   },
@@ -155,6 +253,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Graceful fine-twisted 22K gold chain built for solo wear or pairing with lotus and mangalsutra pendants.',
     dimensions: 'Length 46 cm · S-hook clasp',
     motif: 'chain',
+    productType: 'chain',
     inStock: true,
     tag: 'Chain · Women',
   },
@@ -175,6 +274,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Heavy-gauge 18K yellow gold curb-link bracelet with brushed satin box clasp and double safety lock.',
     dimensions: 'Length 21 cm · Width 7.5 mm',
     image: imgGoldBracelet,
+    productType: 'bracelet',
     inStock: true,
     tag: 'Bracelet · Men',
   },
@@ -195,6 +295,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Slim articulated 14K gold bracelet accented with diamond-cut oval links and adjustable extender ring.',
     dimensions: 'Length 17.5–19.5 cm · Lightweight',
     motif: 'bracelet',
+    productType: 'bracelet',
     inStock: true,
     tag: 'Bracelet · Women',
   },
@@ -215,6 +316,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Delicate five-petal floral nose pin sculpted in 18K hallmarked gold with a sparkling bezel-set centre accent and secure screw back.',
     dimensions: 'Diameter 5.5 mm · Screw-post fit',
     image: imgGoldNosepin,
+    productType: 'nosepin',
     inStock: true,
     tag: 'Nose Pin',
   },
@@ -235,6 +337,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Minimalist comfort-fit men’s band crafted in durable 9K (375) real gold—an ideal starter gift and quick 2× Making cap activation piece.',
     dimensions: 'Width 5 mm · Sizes 16–24',
     motif: 'ring',
+    productType: 'ring',
     inStock: true,
     tag: 'Ring · Men',
   },
@@ -255,6 +358,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Refined scalloped 18K gold ring for women designed for everyday wear, festive gifting, and effortless stacking.',
     dimensions: 'Sizes 10–18 · Polished shank',
     motif: 'ring',
+    productType: 'ring',
     inStock: true,
     tag: 'Ring · Women',
   },
@@ -275,6 +379,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Accessible 9K (375) real gold medallion embossed with a frosted lotus motif—built for everyday wear and starter cap activation.',
     dimensions: 'Diameter 22 mm · Bail fits 3 mm chain',
     image: imgGoldCoin,
+    productType: 'pendant',
     inStock: true,
     tag: 'Entry Gold',
   },
@@ -295,6 +400,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Hand-finished 925 sterling silver case and link bracelet men’s timepiece with crisp sunburst dial and Japanese quartz movement.',
     dimensions: 'Dial 40 mm · Adjustable silver strap',
     image: imgSilverWatch,
+    productType: 'watch',
     inStock: true,
     tag: 'Watch · Men',
   },
@@ -315,6 +421,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Slender 925 sterling silver bracelet watch for women with mother-of-pearl minimalist dial and rhodium anti-tarnish coat.',
     dimensions: 'Dial 28 mm · Jewellery clasp',
     motif: 'watch',
+    productType: 'watch',
     inStock: true,
     tag: 'Watch · Women',
   },
@@ -335,6 +442,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Leak-proof handcrafted 925 sterling silver hydration bottle accented with a finely chased heritage band—ideal for gifting and wellness.',
     dimensions: 'Capacity 750 ml · Screw-seal cap',
     image: imgSilverBottle,
+    productType: 'silver_gift',
     inStock: true,
     tag: 'Silver Bottle',
   },
@@ -355,6 +463,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Executive herringbone-engraved 925 sterling silver fountain/roller pen presented in a velvet keepsake box.',
     dimensions: 'Length 13.8 cm · Refillable nib',
     image: imgSilverPen,
+    productType: 'silver_gift',
     inStock: true,
     tag: 'Silver Pen',
   },
@@ -375,6 +484,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Oxidized floral-link bridal anklets crafted in solid 925 sterling silver with softly toned ghungroo clusters and S-hook closure.',
     dimensions: 'Length 26 cm (pair) · Free size link',
     image: imgSilverPayal,
+    productType: 'payal',
     inStock: true,
     tag: 'Payal',
   },
@@ -395,6 +505,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Traditional adjustable pair of floral-embossed 925 sterling silver toe rings (bichiya) finished in soft antique silver polish.',
     dimensions: 'Adjustable open band · Pair of 2',
     image: imgSilverBichiya,
+    productType: 'bichiya',
     inStock: true,
     tag: 'Bichiya',
   },
@@ -415,6 +526,7 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Mirror-polished engraved ceremonial thali paired with matching diya and kumkum katori, presented in a velvet heirloom box.',
     dimensions: 'Diameter 22 cm · 3-piece set',
     image: imgSilverThali,
+    productType: 'silver_gift',
     inStock: true,
   },
   {
@@ -434,9 +546,52 @@ export const PRODUCTS: JewelleryProduct[] = [
       'Minimalist comfort-fit band milled from heavy-gauge 925 sterling silver with brushed matte shoulders and rhodium anti-tarnish coat.',
     dimensions: 'Band width 6 mm · Sizes 14–22',
     motif: 'ring',
+    productType: 'ring',
     inStock: true,
   },
 ];
+
+export const STORE_CATEGORY_FILTERS: { key: StoreCategoryFilter; label: string }[] = [
+  { key: 'all', label: 'All Styles' },
+  { key: 'korean', label: 'Korean Style' },
+  { key: 'ring_men', label: 'Ring · Men' },
+  { key: 'ring_women', label: 'Ring · Women' },
+  { key: 'chain_men', label: 'Chain · Men' },
+  { key: 'chain_women', label: 'Chain · Women' },
+  { key: 'bracelet_kangan', label: 'Bracelet & Kangan' },
+  { key: 'earring_nosepin', label: 'Earrings & Nose Pin' },
+  { key: 'silver_essentials', label: 'Silver Essentials' },
+];
+
+export function matchesStoreCategory(
+  product: JewelleryProduct,
+  filter: StoreCategoryFilter
+): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'korean') return product.collectionStyle === 'korean';
+  if (filter === 'ring_men') {
+    return product.productType === 'ring' && (product.gender === 'Men' || product.gender === 'Unisex');
+  }
+  if (filter === 'ring_women') {
+    return product.productType === 'ring' && (product.gender === 'Women' || product.gender === 'Unisex');
+  }
+  if (filter === 'chain_men') {
+    return product.productType === 'chain' && (product.gender === 'Men' || product.gender === 'Unisex');
+  }
+  if (filter === 'chain_women') {
+    return product.productType === 'chain' && (product.gender === 'Women' || product.gender === 'Unisex');
+  }
+  if (filter === 'bracelet_kangan') {
+    return product.productType === 'bracelet' || product.productType === 'bangle';
+  }
+  if (filter === 'earring_nosepin') {
+    return product.productType === 'earring' || product.productType === 'nosepin';
+  }
+  if (filter === 'silver_essentials') {
+    return product.category === 'silver_925';
+  }
+  return true;
+}
 
 export interface OrderUnitEconomics {
   metalValue: number;

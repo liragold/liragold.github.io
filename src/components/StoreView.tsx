@@ -1,17 +1,18 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { JewelleryProduct, MetalCategory } from '../types';
+import { JewelleryProduct, MetalCategory, StoreCategoryFilter } from '../types';
 import {
   METAL_RATES,
   PRODUCTS,
+  STORE_CATEGORY_FILTERS,
   computeProductPrice,
   formatINR,
+  matchesStoreCategory,
 } from '../data/catalog';
 
 interface StoreViewProps {
   onOpenProduct: (product: JewelleryProduct) => void;
   onAddToBag: (product: JewelleryProduct) => void;
-  onNavigatePlan: () => void;
   onNavigateFranchise: () => void;
 }
 
@@ -78,46 +79,73 @@ function AtelierMotif({ motif }: { motif?: string }) {
 export function StoreView({
   onOpenProduct,
   onAddToBag,
-  onNavigatePlan,
   onNavigateFranchise,
 }: StoreViewProps) {
   const [category, setCategory] = useState<MetalCategory>('all');
+  const [styleFilter, setStyleFilter] = useState<StoreCategoryFilter>('all');
   const heroProduct = PRODUCTS[0];
 
   const filteredProducts = useMemo(() => {
-    if (category === 'all') return PRODUCTS;
-    return PRODUCTS.filter((p) => p.category === category);
-  }, [category]);
+    return PRODUCTS.filter((p) => {
+      const metalOk = category === 'all' || p.category === category;
+      const styleOk = matchesStoreCategory(p, styleFilter);
+      return metalOk && styleOk;
+    });
+  }, [category, styleFilter]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<StoreCategoryFilter, number> = {
+      all: PRODUCTS.length,
+      korean: 0,
+      ring_men: 0,
+      ring_women: 0,
+      chain_men: 0,
+      chain_women: 0,
+      bracelet_kangan: 0,
+      earring_nosepin: 0,
+      silver_essentials: 0,
+    };
+    for (const item of STORE_CATEGORY_FILTERS) {
+      if (item.key === 'all') continue;
+      counts[item.key] = PRODUCTS.filter((p) => matchesStoreCategory(p, item.key)).length;
+    }
+    return counts;
+  }, []);
 
   return (
     <div className="space-y-20 pb-20">
-      {/* Section 1: Campaign Hero (balanced 2-col items-stretch) */}
+      {/* Section 1: Campaign Hero (pure luxury jewellery e-commerce) */}
       <section className="max-w-[1200px] mx-auto px-6 pt-10 md:pt-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between py-2 lg:py-6 gap-8">
             <div className="space-y-5">
               <p className="text-xs text-[#5c564b] tracking-wide">
-                9K to 22K Hallmarked Gold · 925 Sterling Silver · 0% Gateway Dynamic UPI QR
+                9K–22K BIS Hallmarked Gold · 925 Sterling Silver · Insured Vault Delivery
               </p>
               <h1 className="font-display text-[clamp(2.5rem,4.4vw,4rem)] font-semibold leading-[1.06] text-[#1c1a17]">
                 Timeless Gold &amp; Silver Crafted for Lasting Value
               </h1>
               <p className="text-[15px] leading-relaxed text-[#5c564b] max-w-lg">
-                Shop 9K–22K BIS-hallmarked gold and 925 sterling silver with Flat 29% making, zero payment gateway fee via Company Dynamic UPI QR, and 6-digit code franchise delivery. Every order activates a 2× Making Lifetime Cap funded purely from a zero-loss 50% Net Making Daily Pool.
+                Explore hallmarked bridal heritage sets, everyday essentials, and our minimalist Korean-style gold collection—priced transparently with exact net weight, flat 29% making charge, and 3% GST.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#collection"
+                onClick={() => setStyleFilter('all')}
                 className="px-6 py-3 bg-[#1c1a17] text-white text-sm font-medium hover:bg-[#35312b] transition-colors whitespace-nowrap"
               >
-                Explore Collection
+                Shop Collection
               </a>
               <button
-                onClick={onNavigatePlan}
+                onClick={() => {
+                  setCategory('all');
+                  setStyleFilter('korean');
+                  document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#1c1a17] border border-[#cfc5b3] hover:bg-[#f2efe9] transition-colors whitespace-nowrap cursor-pointer"
               >
-                View Direct &amp; Team Matching Plan
+                Explore Korean Edit
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -149,7 +177,7 @@ export function StoreView({
           </div>
         </div>
 
-        {/* Full-width 4-col rates & plan strip below hero */}
+        {/* Full-width 4-col purity & service trust strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#e4ddd0] divide-y lg:divide-y-0 lg:divide-x divide-[#e4ddd0] mt-10 bg-white">
           <div className="p-5 space-y-1">
             <p className="text-xs text-[#5c564b]">Reference Metal Rates (per g)</p>
@@ -158,21 +186,21 @@ export function StoreView({
             </p>
           </div>
           <div className="p-5 space-y-1">
-            <p className="text-xs text-[#5c564b]">Lifetime Cap (Finalized)</p>
+            <p className="text-xs text-[#5c564b]">Purity Certification</p>
             <p className="font-mono text-sm font-semibold tabular-nums text-[#8c661c]">
-              2× Making Charge
+              100% BIS HUID Hallmarked
             </p>
           </div>
           <div className="p-5 space-y-1">
-            <p className="text-xs text-[#5c564b]">Daily Cap &amp; Making BV</p>
+            <p className="text-xs text-[#5c564b]">Transparent Billing</p>
             <p className="font-mono text-sm font-semibold tabular-nums text-[#1c1a17]">
-              10% Daily · 100% Making BV
+              Flat 29% Making · 3% GST
             </p>
           </div>
           <div className="p-5 space-y-1">
-            <p className="text-xs text-[#5c564b]">Zero-Loss Pool &amp; Payment</p>
+            <p className="text-xs text-[#5c564b]">Verified Handover</p>
             <p className="font-mono text-sm font-semibold tabular-nums text-[#1c1a17]">
-              50% Net Making · 0% UPI QR
+              0% UPI QR · 6-Digit Code
             </p>
           </div>
         </div>
@@ -213,6 +241,42 @@ export function StoreView({
           </div>
         </div>
 
+        {/* Category / Style Tabs (Korean Style, Ring Male/Female, Chain Male/Female, etc.) */}
+        <div className="flex items-center gap-1 border-b border-[#e4ddd0] overflow-x-auto pb-px">
+          {STORE_CATEGORY_FILTERS.map((tab) => {
+            const active = styleFilter === tab.key;
+            return (
+              <button
+                key={tab.key}
+                onClick={() => setStyleFilter(tab.key)}
+                className={`px-3.5 py-2.5 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+                  active
+                    ? 'border-[#8c661c] text-[#1c1a17] bg-white'
+                    : 'border-transparent text-[#5c564b] hover:text-[#1c1a17]'
+                }`}
+              >
+                {tab.label} ({categoryCounts[tab.key]})
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredProducts.length === 0 ? (
+          <div className="bg-white border border-[#e4ddd0] p-12 text-center space-y-3">
+            <p className="text-sm text-[#5c564b]">
+              No jewellery items match the selected metal and category combination.
+            </p>
+            <button
+              onClick={() => {
+                setCategory('all');
+                setStyleFilter('all');
+              }}
+              className="px-4 py-2 text-xs font-medium bg-[#1c1a17] text-white hover:bg-[#35312b] cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {filteredProducts.map((product) => {
             const price = computeProductPrice(product);
@@ -252,7 +316,7 @@ export function StoreView({
                       </h3>
                     </button>
                     <p className="text-xs text-[#8c661c]">
-                      Activates {formatINR(price.capAdded)} Cap (2× Making)
+                      {product.hallmark} · Flat {product.makingChargePct}% Making
                     </p>
                   </div>
                   <div className="flex items-center justify-between pt-3 border-t border-[#e4ddd0]">
@@ -271,45 +335,50 @@ export function StoreView({
             );
           })}
         </div>
+        )}
       </section>
 
-      {/* Section 3: Partner Plan & Franchise Architecture Summary */}
+      {/* Section 3: Craftsmanship Promise & Showroom Delivery */}
       <section className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 border border-[#e4ddd0] bg-white divide-y lg:divide-y-0 lg:divide-x divide-[#e4ddd0]">
           <div className="p-8 md:p-10 space-y-5 flex flex-col justify-between">
             <div className="space-y-3">
-              <p className="text-xs text-[#8c661c] font-medium">2× Making Cap · 50% Net Making Pool</p>
+              <p className="text-xs text-[#8c661c] font-medium">Assayed Purity · Full Price Breakup</p>
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#1c1a17]">
-                Zero-Loss Plan Funded Only From Net Making Margin
+                Hallmarked Jewellery With Complete Weight Transparency
               </h2>
               <p className="text-sm leading-relaxed text-[#5c564b]">
-                Raw gold value is never touched. Every Flat 29% making charge unlocks 100% Making BV and a 2× Making Lifetime Cap (10% daily cap), paid strictly out of a 50% Net Making Daily Pool (20% Direct + 80% 20-Level Weighted Team Matching).
+                Every gold ornament is BIS HUID hallmarked and every silver piece is 925 assayed. Net weight, metal rate, flat 29% making charge, and 3% GST are clearly itemized before you place your order.
               </p>
             </div>
-            <button
-              onClick={onNavigatePlan}
+            <a
+              href="#collection"
+              onClick={() => {
+                setCategory('all');
+                setStyleFilter('all');
+              }}
               className="self-start inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#1c1a17] text-white hover:bg-[#35312b] transition-colors cursor-pointer"
             >
-              Open Full Plan &amp; Calculator
+              Shop Full Collection
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           <div className="p-8 md:p-10 space-y-5 flex flex-col justify-between bg-[#faf8f4]">
             <div className="space-y-3">
-              <p className="text-xs text-[#8c661c] font-medium">Single Direct Franchise Model</p>
+              <p className="text-xs text-[#8c661c] font-medium">Authorized Studios &amp; Pickup Hubs</p>
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#1c1a17]">
-                Company to Franchise to Customer — Zero Middlemen
+                Inspect Purity &amp; Weight Before Handover
               </h2>
               <p className="text-sm leading-relaxed text-[#5c564b]">
-                One simple franchise model receives BIS hallmarked stock directly from the company vault and delivers straight to customers, keeping costs controlled with a flat 2.0% commission, ₹150 delivery share, and 50% BV pairing.
+                Collect your sealed jewellery parcel from your nearest authorized Lira Gold pickup studio or verify delivery with your private 6-digit handover code—zero payment gateway fee on direct UPI QR.
               </p>
             </div>
             <button
               onClick={onNavigateFranchise}
               className="self-start inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium border border-[#cfc5b3] text-[#1c1a17] bg-white hover:bg-[#f2efe9] transition-colors cursor-pointer"
             >
-              Browse Hubs &amp; Apply
+              Browse Pickup Hubs
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

@@ -1,4 +1,14 @@
 export type MetalCategory = 'all' | 'gold_9_18k' | 'gold_22k' | 'silver_925';
+export type StoreCategoryFilter =
+  | 'all'
+  | 'korean'
+  | 'ring_men'
+  | 'ring_women'
+  | 'chain_men'
+  | 'chain_women'
+  | 'bracelet_kangan'
+  | 'earring_nosepin'
+  | 'silver_essentials';
 export type FranchiseTier = 'direct' | 'pickup' | 'city' | 'district' | 'state';
 export type OrderStatus = 'confirmed' | 'preparing' | 'ready_pickup' | 'delivered' | 'cancelled';
 export type AppTab = 'store' | 'plan' | 'team' | 'franchise' | 'account';
@@ -21,6 +31,8 @@ export interface JewelleryProduct {
   image?: string;
   motif?: 'ring' | 'chain' | 'coin' | 'earring' | 'nosepin' | 'bracelet' | 'watch' | 'pen' | 'bottle' | 'bangle' | 'bichiya';
   gender?: 'Men' | 'Women' | 'Unisex';
+  productType?: 'ring' | 'chain' | 'bracelet' | 'bangle' | 'earring' | 'nosepin' | 'necklace' | 'pendant' | 'watch' | 'silver_gift' | 'payal' | 'bichiya';
+  collectionStyle?: 'korean' | 'heritage';
   inStock: boolean;
   tag?: string;
 }

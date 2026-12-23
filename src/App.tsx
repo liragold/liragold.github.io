@@ -882,13 +882,28 @@ function LiraGoldApp() {
   const totalCartItems = cart.reduce((s, i) => s + i.quantity, 0);
   const selectedHub = hubs.find((h) => h.hubId === selectedHubId) || hubs[0] || null;
 
-  const navItems: { key: AppTab; label: string }[] = [
-    { key: 'store', label: 'Store' },
-    { key: 'plan', label: 'Plan' },
-    { key: 'team', label: 'Team' },
-    { key: 'franchise', label: 'Franchise' },
-    { key: 'account', label: 'Account' },
-  ];
+  const isSignedIn = Boolean(user);
+
+  // Redirect Plan & Team tabs back to Store if user signs out
+  useEffect(() => {
+    if (authReady && !user && (activeTab === 'plan' || activeTab === 'team')) {
+      setActiveTab('store');
+    }
+  }, [authReady, user, activeTab]);
+
+  const navItems: { key: AppTab; label: string }[] = isSignedIn
+    ? [
+        { key: 'store', label: 'Store' },
+        { key: 'plan', label: 'Plan' },
+        { key: 'team', label: 'Team' },
+        { key: 'franchise', label: 'Franchise' },
+        { key: 'account', label: 'Account' },
+      ]
+    : [
+        { key: 'store', label: 'Store' },
+        { key: 'franchise', label: 'Franchise' },
+        { key: 'account', label: 'Sign In' },
+      ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f4] text-[#1c1a17]">
@@ -963,17 +978,13 @@ function LiraGoldApp() {
           <StoreView
             onOpenProduct={setActiveProduct}
             onAddToBag={handleAddToBag}
-            onNavigatePlan={() => {
-              setActiveTab('plan');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
             onNavigateFranchise={() => {
               setActiveTab('franchise');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
         )}
-        {activeTab === 'plan' && (
+        {activeTab === 'plan' && isSignedIn && (
           <PlanView
             lang={planLang}
             onLangChange={setPlanLang}
@@ -987,7 +998,7 @@ function LiraGoldApp() {
             }}
           />
         )}
-        {activeTab === 'team' && (
+        {activeTab === 'team' && isSignedIn && (
           <TeamView
             isSignedIn={Boolean(user)}
             userProfile={userProfile}
@@ -1049,9 +1060,11 @@ function LiraGoldApp() {
             <button onClick={() => setActiveTab('store')} className="hover:text-[#1c1a17] cursor-pointer">
               Store
             </button>
-            <button onClick={() => setActiveTab('plan')} className="hover:text-[#1c1a17] cursor-pointer">
-              Team Matching Plan
-            </button>
+            {isSignedIn && (
+              <button onClick={() => setActiveTab('plan')} className="hover:text-[#1c1a17] cursor-pointer">
+                Team Matching Plan
+              </button>
+            )}
             <button onClick={() => setActiveTab('franchise')} className="hover:text-[#1c1a17] cursor-pointer">
               Franchise Hubs
             </button>
@@ -1064,6 +1077,7 @@ function LiraGoldApp() {
       <ProductDetailDrawer
         product={activeProduct}
         selectedHub={selectedHub}
+        isSignedIn={isSignedIn}
         onClose={() => setActiveProduct(null)}
         onAddToBag={handleAddToBag}
         onChangeHub={() => {
