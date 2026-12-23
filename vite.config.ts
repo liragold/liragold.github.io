@@ -24,7 +24,7 @@ export default defineConfig(() => {
           id: base,
           name: 'Lira Gold',
           short_name: 'Lira Gold',
-          description: 'BIS Hallmarked gold and 925 silver jewellery storefront, 20-level binary plan, KYC, and franchise delivery network.',
+          description: 'BIS Hallmarked gold and 925 silver jewellery storefront, 20-level team matching plan, KYC, and franchise delivery network.',
           theme_color: '#1c1a17',
           background_color: '#faf8f4',
           display: 'standalone',

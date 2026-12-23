@@ -511,7 +511,7 @@ function LiraGoldApp() {
       throw new Error('Please sign in first.');
     }
 
-    // Automatic Top-to-Bottom, Left-to-Right binary placement (BFS spillover)
+    // Automatic Top-to-Bottom, Left-to-Right team matching placement (BFS spillover)
     const chronological = [...teamNodes].sort((a, b) => a.nodeId.localeCompare(b.nodeId));
     const slot = findNextAutoPlacement(chronological, userProfile.partnerId);
 
@@ -534,7 +534,7 @@ function LiraGoldApp() {
     const nextRightBV = userProfile.rightBV + (slot.rootLeg === 'right' ? payload.orderValue : 0);
     const nextDirectCount = userProfile.directCount + (payload.isDirect ? 1 : 0);
 
-    // Sigma Six income logic: ONLY Direct 5% + Binary Matching 5% (tracked up to MAX_LEVELS = 20).
+    // Sigma Six income logic: ONLY Direct 5% + Team Matching 5% (tracked up to MAX_LEVELS = 20).
     // NO separate 12% level pool.
     const within20Levels = slot.depth <= MAX_LEVELS;
     const prevMatched = Math.min(userProfile.leftBV, userProfile.rightBV);
@@ -1050,7 +1050,7 @@ function LiraGoldApp() {
               Store
             </button>
             <button onClick={() => setActiveTab('plan')} className="hover:text-[#1c1a17] cursor-pointer">
-              Binary Plan
+              Team Matching Plan
             </button>
             <button onClick={() => setActiveTab('franchise')} className="hover:text-[#1c1a17] cursor-pointer">
               Franchise Hubs

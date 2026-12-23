@@ -87,7 +87,7 @@ export function PlanView({
           <p className="text-[15px] leading-relaxed text-[#5c564b]">
             {isHi
               ? 'Asli gold/silver value ko kabhi touch nahi kiya jata. Har order ke Net Making Margin ka 50% fixed company profit aur 50% Daily Pool (Direct 20% + 20-Level Weighted Matching 80%) me jaata hai — Zero-Loss mathematically guaranteed.'
-              : 'Raw gold and silver metal value is never touched. 50% of every order’s Net Making Margin locks in as fixed company profit, while 50% funds the Daily Reward Pool (20% Direct + 80% 20-Level Weighted Binary Matching).'}
+              : 'Raw gold and silver metal value is never touched. 50% of every order’s Net Making Margin locks in as fixed company profit, while 50% funds the Daily Reward Pool (20% Direct + 80% 20-Level Weighted Team Matching).'}
           </p>
         </div>
 
@@ -221,7 +221,7 @@ export function PlanView({
               onClick={onNavigateTeam}
               className="px-4 py-2 text-xs font-medium border border-[#cfc5b3] text-[#1c1a17] hover:bg-[#f2efe9] transition-colors whitespace-nowrap cursor-pointer"
             >
-              Open Binary Tree
+              Open Team Matching Tree
             </button>
           </div>
         </div>
@@ -493,7 +493,7 @@ export function PlanView({
         </div>
         <div className="space-y-2">
           <h3 className="font-display text-2xl font-semibold text-[#1c1a17]">
-            {isHi ? '2. Auto Binary (Left → Right, Up → Down)' : '2. Auto Spillover Binary Tree'}
+            {isHi ? '2. Auto Team Matching (Left → Right, Up → Down)' : '2. Auto Spillover Team Matching Tree'}
           </h3>
           <p className="text-sm leading-relaxed text-[#5c564b]">
             {isHi

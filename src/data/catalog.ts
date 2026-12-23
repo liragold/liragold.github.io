@@ -26,7 +26,7 @@ export const FLAT_MAKING_PCT = 29; // Finalized Flat 29% Making Charge
 export const MAKING_CAP_MULTIPLIER = 2; // Finalized 2× Making Charge Lifetime Cap
 export const DAILY_CAP_PCT = 0.10; // 10% of Lifetime Cap per day (= 20% of making/day)
 export const DIRECT_BONUS_PCT = 0.05; // 5% direct bonus reference (Making BV)
-export const MATCHING_PCT = 0.05; // 5% binary matching reference (20 levels)
+export const MATCHING_PCT = 0.05; // 5% team matching reference (20 levels)
 export const DEFAULT_BV_PCT = 1.0; // Making-Only 100% BV (0% on raw metal)
 
 // Zero-Loss Net Making Pool Economics (Company Dynamic UPI QR = 0% gateway fee)
@@ -502,7 +502,7 @@ export function computeProductPrice(product: JewelleryProduct): OrderUnitEconomi
 
 // Sigma Six (SigmaEcosystemSingle.sol) verified core constants:
 // PLAN_SPONSOR_BPS = 500 (5% Direct)
-// MATCHING_BPS = 500 (5% 1:1 Binary Matching)
+// MATCHING_BPS = 500 (5% 1:1 Team Matching)
 // DAILY_MATCH_CAP_BPS = 1000 (10% of active 100% life cap per day)
 // MAX_LEVELS = 20 (upline volume & member tracking depth; NO separate 12% level pool)
 export const MAX_LEVELS = 20;
@@ -568,7 +568,7 @@ export function simulatePlanEarnings(params: {
   const directPoolSlice = Math.round(totalDailyPool * POOL_DIRECT_SHARE_PCT);
   const matchPoolSlice = totalDailyPool - directPoolSlice;
 
-  // 20-Level Weighted Binary Matching Share from Today's Matching Pool
+  // 20-Level Weighted Team Matching Share from Today's Matching Pool
   const matchedBV = Math.min(Math.max(0, params.leftMakingBV), Math.max(0, params.rightMakingBV));
   const denomBV = Math.max(matchedBV, Math.max(1, params.totalMatchedBVToday));
   const userWeightedMatchRaw = matchedBV > 0 ? Math.round((matchedBV / denomBV) * matchPoolSlice) : 0;
@@ -703,7 +703,7 @@ export interface AutoPlacementSlot {
 }
 
 /**
- * Automatic Binary Placement (Top-to-Bottom, Left-to-Right / Level-Order BFS).
+ * Automatic Team Placement (Top-to-Bottom, Left-to-Right / Level-Order BFS).
  * Always selects the first open slot across the tree so spillover benefits all members evenly.
  */
 export function findNextAutoPlacement(

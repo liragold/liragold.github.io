@@ -130,10 +130,10 @@ export function TeamView({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#e4ddd0] pb-8">
         <div className="space-y-2 max-w-2xl">
           <p className="text-xs text-[#5c564b]">
-            Automatic Top-to-Bottom, Left-to-Right Binary · 5% Direct · 5% Matching
+            Automatic Top-to-Bottom, Left-to-Right Team Matching · 5% Direct · 5% Matching
           </p>
           <h1 className="font-display text-4xl md:text-5xl font-semibold text-[#1c1a17]">
-            Direct &amp; Auto-Binary Team Dashboard
+            Direct &amp; Team Matching Dashboard
           </h1>
           <p className="text-sm text-[#5c564b]">
             Every new joining automatically fills the next open slot from Top to Bottom and Left to Right so spillover benefits every member equally.
@@ -246,7 +246,7 @@ export function TeamView({
         </div>
       </div>
 
-      {/* Auto-Binary Tree Visual + Add Partner Form */}
+      {/* Auto Team Matching Tree Visual + Add Partner Form */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-8 bg-white border border-[#e4ddd0] p-6 space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -478,7 +478,7 @@ export function TeamView({
             20-Level Team &amp; BV Tracker
           </h2>
           <p className="text-xs text-[#5c564b]">
-            All 20 levels feed 5% 1:1 binary matching (no extra 12% pool)
+            All 20 levels feed 5% 1:1 team matching (no extra 12% pool)
           </p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 border-t border-l border-[#e4ddd0] bg-white">

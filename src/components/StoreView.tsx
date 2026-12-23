@@ -117,7 +117,7 @@ export function StoreView({
                 onClick={onNavigatePlan}
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#1c1a17] border border-[#cfc5b3] hover:bg-[#f2efe9] transition-colors whitespace-nowrap cursor-pointer"
               >
-                View Direct &amp; Binary Plan
+                View Direct &amp; Team Matching Plan
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -283,7 +283,7 @@ export function StoreView({
                 Zero-Loss Plan Funded Only From Net Making Margin
               </h2>
               <p className="text-sm leading-relaxed text-[#5c564b]">
-                Raw gold value is never touched. Every Flat 29% making charge unlocks 100% Making BV and a 2× Making Lifetime Cap (10% daily cap), paid strictly out of a 50% Net Making Daily Pool (20% Direct + 80% 20-Level Weighted Binary Matching).
+                Raw gold value is never touched. Every Flat 29% making charge unlocks 100% Making BV and a 2× Making Lifetime Cap (10% daily cap), paid strictly out of a 50% Net Making Daily Pool (20% Direct + 80% 20-Level Weighted Team Matching).
               </p>
             </div>
             <button

@@ -422,7 +422,7 @@ export function CartDrawer({
                     />
                   </div>
                   <p className="text-xs text-[#5c564b]">
-                    Binary Placement: <strong className="text-[#1c1a17]">Automatic (Top-to-Bottom, Left-to-Right)</strong> so every member receives equal spillover.
+                    Team Matching Placement: <strong className="text-[#1c1a17]">Automatic (Top-to-Bottom, Left-to-Right)</strong> so every member receives equal spillover.
                   </p>
                 </div>
 
