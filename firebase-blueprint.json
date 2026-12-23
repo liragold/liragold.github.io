@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated member profile storing self-buy lifetime cap (100%), daily cap (10%), binary leg business volume, and selected franchise hub.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerId": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "sponsorCode": { "type": "string", "maxLength": 32 },
+        "placementLeg": { "type": "string", "enum": ["left", "right"] },
+        "selfBuyTotal": { "type": "number" },
+        "lifetimeCap": { "type": "number" },
+        "dailyCap": { "type": "number" },
+        "earnedToday": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "leftBV": { "type": "number" },
+        "rightBV": { "type": "number" },
+        "carryLeftBV": { "type": "number" },
+        "carryRightBV": { "type": "number" },
+        "directCount": { "type": "number" },
+        "selectedHubId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "partnerId", "displayName", "email", "sponsorCode", "placementLeg",
+        "selfBuyTotal", "lifetimeCap", "dailyCap", "earnedToday", "totalEarned",
+        "leftBV", "rightBV", "carryLeftBV", "carryRightBV", "directCount",
+        "selectedHubId", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Jewellery e-commerce order tied to a member and chosen franchise delivery hub.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 20 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "hubId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "hubName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["cod_hub", "upi_verified", "gateway_online"] },
+        "sponsorCode": { "type": "string", "maxLength": 32 },
+        "placementLeg": { "type": "string", "enum": ["left", "right"] },
+        "subtotal": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "capAdded": { "type": "number" },
+        "bvAdded": { "type": "number" },
+        "itemsSummary": { "type": "array" },
+        "status": { "type": "string", "enum": ["confirmed", "preparing", "ready_pickup", "delivered", "cancelled"] },
+        "deliveryCode": { "type": "string", "maxLength": 16 },
+        "deliveryVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId", "orderNumber", "userId", "customerName", "phone", "address", "city", "pincode",
+        "hubId", "hubName", "paymentMethod", "sponsorCode", "placementLeg",
+        "subtotal", "gstAmount", "deliveryFee", "totalAmount", "capAdded", "bvAdded",
+        "itemsSummary", "status", "deliveryCode", "deliveryVerified", "createdAt", "updatedAt"
+      ]
+    },
+    "TeamNode": {
+      "title": "TeamNode",
+      "description": "Binary left/right placement record owned by the sponsoring member.",
+      "type": "object",
+      "properties": {
+        "nodeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "partnerCode": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "parentCode": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "leg": { "type": "string", "enum": ["left", "right"] },
+        "depth": { "type": "number" },
+        "orderValue": { "type": "number" },
+        "bvValue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nodeId", "ownerId", "partnerName", "partnerCode", "parentCode", "leg", "depth", "orderValue", "bvValue", "createdAt"]
+    },
+    "CommissionLog": {
+      "title": "CommissionLog",
+      "description": "Daily payout and capping ledger entry for matching (5%), direct bonus, or 20-level income.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["matching", "direct", "level", "self_cap"] },
+        "note": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "rawAmount": { "type": "number" },
+        "capApplied": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "carryForwardBV": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "ownerId", "type", "note", "rawAmount", "capApplied", "paidAmount", "carryForwardBV", "createdAt"]
+    },
+    "FranchiseHub": {
+      "title": "FranchiseHub",
+      "description": "Public directory of active franchise delivery hubs and stockists (no personal PII).",
+      "type": "object",
+      "properties": {
+        "hubId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tier": { "type": "string", "enum": ["direct", "pickup", "city", "district", "state"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "hours": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "marginPct": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["hubId", "name", "tier", "city", "state", "pincode", "hours", "marginPct", "active"]
+    },
+    "FranchiseApplication": {
+      "title": "FranchiseApplication",
+      "description": "Private application submitted by a partner requesting a direct company franchise delivery license.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 20 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "tier": { "type": "string", "enum": ["direct", "pickup", "city", "district", "state"] },
+        "investmentReady": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appId", "applicantId", "applicantName", "phone", "email", "city", "state", "pincode",
+        "tier", "investmentReady", "notes", "status", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private member profile, self-buy lifetime cap, daily cap, and binary BV counters."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer jewellery orders routed to a franchise delivery hub."
+    },
+    "/teamNodes/{nodeId}": {
+      "schema": { "$ref": "TeamNode" },
+      "description": "Binary Left/Right downline placement records."
+    },
+    "/commissionLogs/{logId}": {
+      "schema": { "$ref": "CommissionLog" },
+      "description": "Capping-enforced daily payout ledger."
+    },
+    "/franchises/{franchiseId}": {
+      "schema": { "$ref": "FranchiseHub" },
+      "description": "Active public franchise delivery hub directory."
+    },
+    "/franchiseApplications/{appId}": {
+      "schema": { "$ref": "FranchiseApplication" },
+      "description": "Partner applications to open a franchise delivery hub."
+    }
+  }
+}

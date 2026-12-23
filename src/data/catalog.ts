@@ -1,0 +1,789 @@
+import { FranchiseHub, FranchiseTier, JewelleryProduct } from '../types';
+
+export const METAL_RATES = {
+  gold9k: 3010,
+  gold14k: 4680,
+  gold18k: 6015,
+  gold22k: 7350,
+  silver925: 98,
+};
+
+export const GST_RATE = 0.03;
+export const FLAT_MAKING_PCT = 29; // Finalized Flat 29% Making Charge
+export const MAKING_CAP_MULTIPLIER = 2; // Finalized 2× Making Charge Lifetime Cap
+export const DAILY_CAP_PCT = 0.10; // 10% of Lifetime Cap per day (= 20% of making/day)
+export const DIRECT_BONUS_PCT = 0.05; // 5% direct bonus reference (Making BV)
+export const MATCHING_PCT = 0.05; // 5% binary matching reference (20 levels)
+export const DEFAULT_BV_PCT = 1.0; // Making-Only 100% BV (0% on raw metal)
+
+// Zero-Loss Net Making Pool Economics (Company Dynamic UPI QR = 0% gateway fee)
+export const KARIGAR_COST_PCT = 0.08; // ~8% of metal value (karigar + wastage + hallmarking)
+export const FRANCHISE_MARGIN_PCT = 0.02; // 2.0% Direct Franchise commission
+export const FRANCHISE_DELIVERY_RS = 150; // ₹150 handover share
+export const PACKING_BULK_TRANSIT_RS = 470; // Velvet box + seal + bulk transit share
+export const NET_MAKING_POOL_PCT = 0.50; // 50% Net Making → Daily Pool; 50% Company Profit
+export const POOL_DIRECT_SHARE_PCT = 0.20; // 20% of Daily Pool → Direct Referrals
+export const POOL_MATCH_SHARE_PCT = 0.80; // 80% of Daily Pool → 20-Level Weighted Matching
+
+export const PRODUCTS: JewelleryProduct[] = [
+  {
+    id: 'kundan-bridal-necklace',
+    sku: 'SK-G22-101',
+    name: 'Rajwada Kundan Bridal Necklace',
+    category: 'gold_22k',
+    categoryLabel: '22K Gold',
+    gender: 'Women',
+    purity: '22K (916)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 48.5,
+    netWeightG: 42.0,
+    metalRatePerG: METAL_RATES.gold22k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Hand-set polki filigree necklace framed in heirloom 22K yellow gold with fine seed-pearl drops. Ideal for bridal trousseaus and high-value cap activation.',
+    dimensions: 'Length 44 cm · Adjustable silk dori',
+    image: '/src/assets/images/hero_gold_heritage_necklace_1797958744345.jpg',
+    inStock: true,
+    tag: 'Signature',
+  },
+  {
+    id: 'temple-jhumka-earrings',
+    sku: 'SK-G22-102',
+    name: 'Devika Temple Jhumka Earrings',
+    category: 'gold_22k',
+    categoryLabel: '22K Gold',
+    gender: 'Women',
+    purity: '22K (916)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 16.4,
+    netWeightG: 15.2,
+    metalRatePerG: METAL_RATES.gold22k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Sculpted bell jhumka earrings carved in antique matte 22K gold with subtle ruby-emerald floral crowns and delicate pearl fringe.',
+    dimensions: 'Height 4.8 cm · Push-back clasp',
+    image: '/src/assets/images/product_gold_jhumka_earrings_1797958744826.jpg',
+    inStock: true,
+  },
+  {
+    id: 'diamond-cut-bangles',
+    sku: 'SK-G18-103',
+    name: 'Kashi Carved Kangan Pair (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Women',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 24.0,
+    netWeightG: 24.0,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Strong everyday hinged bridal kangan bangles crafted in 18K (750) yellow gold with crisp diamond-cut jaali engraving and reinforced screw lock.',
+    dimensions: 'Size 2.4 / 2.6 · Width 11 mm',
+    image: '/src/assets/images/product_gold_bangles_pair_1797958746272.jpg',
+    inStock: true,
+    tag: 'Kangan',
+  },
+  {
+    id: 'shagun-chudi-set',
+    sku: 'SK-G22-105',
+    name: 'Shagun 22K Gold Chudi Set (4 pcs)',
+    category: 'gold_22k',
+    categoryLabel: '22K Gold',
+    gender: 'Women',
+    purity: '22K (916)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 36.0,
+    netWeightG: 36.0,
+    metalRatePerG: METAL_RATES.gold22k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Traditional four-piece faceted 22K gold chudi set crafted for weddings and daily stacking with smooth rounded inner edges.',
+    dimensions: 'Set of 4 · Sizes 2.2 / 2.4 / 2.6 / 2.8',
+    motif: 'bangle',
+    inStock: true,
+    tag: 'Chudi',
+  },
+  {
+    id: 'sovereign-chain-14k',
+    sku: 'SK-G14-104',
+    name: 'Viraat Men Link Chain (14K)',
+    category: 'gold_9_18k',
+    categoryLabel: '14K Gold',
+    gender: 'Men',
+    purity: '14K (585)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 14.0,
+    netWeightG: 14.0,
+    metalRatePerG: METAL_RATES.gold14k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Bold everyday rope-link men’s chain drawn in 14K (585) gold with satin chamfered links and hallmarked lobster clasp.',
+    dimensions: 'Length 55 cm · Gauge 3.0 mm',
+    image: '/src/assets/images/product_gold_chain_1797967473151.jpg',
+    inStock: true,
+    tag: 'Chain · Men',
+  },
+  {
+    id: 'meera-chain-women',
+    sku: 'SK-G22-106',
+    name: 'Meera Women Rope Chain (22K)',
+    category: 'gold_22k',
+    categoryLabel: '22K Gold',
+    gender: 'Women',
+    purity: '22K (916)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 10.5,
+    netWeightG: 10.5,
+    metalRatePerG: METAL_RATES.gold22k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Graceful fine-twisted 22K gold chain built for solo wear or pairing with lotus and mangalsutra pendants.',
+    dimensions: 'Length 46 cm · S-hook clasp',
+    motif: 'chain',
+    inStock: true,
+    tag: 'Chain · Women',
+  },
+  {
+    id: 'raghav-bracelet-men',
+    sku: 'SK-G18-107',
+    name: 'Raghav Men Curb Bracelet (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Men',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 18.0,
+    netWeightG: 18.0,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Heavy-gauge 18K yellow gold curb-link bracelet with brushed satin box clasp and double safety lock.',
+    dimensions: 'Length 21 cm · Width 7.5 mm',
+    image: '/src/assets/images/product_gold_bracelet_1797967473957.jpg',
+    inStock: true,
+    tag: 'Bracelet · Men',
+  },
+  {
+    id: 'kavya-bracelet-women',
+    sku: 'SK-G14-108',
+    name: 'Kavya Women Charm Bracelet (14K)',
+    category: 'gold_9_18k',
+    categoryLabel: '14K Gold',
+    gender: 'Women',
+    purity: '14K (585)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 8.5,
+    netWeightG: 8.5,
+    metalRatePerG: METAL_RATES.gold14k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Slim articulated 14K gold bracelet accented with diamond-cut oval links and adjustable extender ring.',
+    dimensions: 'Length 17.5–19.5 cm · Lightweight',
+    motif: 'bracelet',
+    inStock: true,
+    tag: 'Bracelet · Women',
+  },
+  {
+    id: 'ananya-nose-pin',
+    sku: 'SK-G18-109',
+    name: 'Ananya Floral Nose Pin (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Women',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 1.4,
+    netWeightG: 1.2,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Delicate five-petal floral nose pin sculpted in 18K hallmarked gold with a sparkling bezel-set centre accent and secure screw back.',
+    dimensions: 'Diameter 5.5 mm · Screw-post fit',
+    image: '/src/assets/images/product_gold_nosepin_1797967498927.jpg',
+    inStock: true,
+    tag: 'Nose Pin',
+  },
+  {
+    id: 'gold-ring-9k',
+    sku: 'SK-G09-302',
+    name: 'Aarav Men Gold Ring (9K)',
+    category: 'gold_9_18k',
+    categoryLabel: '9K Gold',
+    gender: 'Men',
+    purity: '9K (375)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 4.5,
+    netWeightG: 4.5,
+    metalRatePerG: METAL_RATES.gold9k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Minimalist comfort-fit men’s band crafted in durable 9K (375) real gold—an ideal starter gift and quick 2× Making cap activation piece.',
+    dimensions: 'Width 5 mm · Sizes 16–24',
+    motif: 'ring',
+    inStock: true,
+    tag: 'Ring · Men',
+  },
+  {
+    id: 'nandini-ring-women',
+    sku: 'SK-G18-110',
+    name: 'Nandini Women Classic Ring (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Women',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 3.8,
+    netWeightG: 3.6,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Refined scalloped 18K gold ring for women designed for everyday wear, festive gifting, and effortless stacking.',
+    dimensions: 'Sizes 10–18 · Polished shank',
+    motif: 'ring',
+    inStock: true,
+    tag: 'Ring · Women',
+  },
+  {
+    id: 'lotus-gold-pendant-9k',
+    sku: 'SK-G09-301',
+    name: '9K Lotus Medallion Pendant',
+    category: 'gold_9_18k',
+    categoryLabel: '9K Gold',
+    gender: 'Unisex',
+    purity: '9K (375)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 6.0,
+    netWeightG: 6.0,
+    metalRatePerG: METAL_RATES.gold9k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Accessible 9K (375) real gold medallion embossed with a frosted lotus motif—built for everyday wear and starter cap activation.',
+    dimensions: 'Diameter 22 mm · Bail fits 3 mm chain',
+    image: '/src/assets/images/product_gold_coin_24k_1797958746068.jpg',
+    inStock: true,
+    tag: 'Entry Gold',
+  },
+  {
+    id: 'silver-watch-men',
+    sku: 'SK-S925-204',
+    name: 'Arjun 925 Silver Men’s Watch',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Men',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 148.0,
+    netWeightG: 110.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Hand-finished 925 sterling silver case and link bracelet men’s timepiece with crisp sunburst dial and Japanese quartz movement.',
+    dimensions: 'Dial 40 mm · Adjustable silver strap',
+    image: '/src/assets/images/product_silver_watch_1797967473760.jpg',
+    inStock: true,
+    tag: 'Watch · Men',
+  },
+  {
+    id: 'silver-watch-women',
+    sku: 'SK-S925-205',
+    name: 'Diya 925 Silver Women’s Watch',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Women',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 92.0,
+    netWeightG: 72.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Slender 925 sterling silver bracelet watch for women with mother-of-pearl minimalist dial and rhodium anti-tarnish coat.',
+    dimensions: 'Dial 28 mm · Jewellery clasp',
+    motif: 'watch',
+    inStock: true,
+    tag: 'Watch · Women',
+  },
+  {
+    id: 'silver-bottle-heritage',
+    sku: 'SK-S925-206',
+    name: 'Amrit 925 Silver Water Bottle',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Unisex',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 340.0,
+    netWeightG: 340.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Leak-proof handcrafted 925 sterling silver hydration bottle accented with a finely chased heritage band—ideal for gifting and wellness.',
+    dimensions: 'Capacity 750 ml · Screw-seal cap',
+    image: '/src/assets/images/product_silver_bottle_1797967474948.jpg',
+    inStock: true,
+    tag: 'Silver Bottle',
+  },
+  {
+    id: 'silver-pen-engraved',
+    sku: 'SK-S925-207',
+    name: 'Rajeshwar 925 Silver Pen',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Unisex',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 52.0,
+    netWeightG: 42.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Executive herringbone-engraved 925 sterling silver fountain/roller pen presented in a velvet keepsake box.',
+    dimensions: 'Length 13.8 cm · Refillable nib',
+    image: '/src/assets/images/product_silver_pen_1797967497562.jpg',
+    inStock: true,
+    tag: 'Silver Pen',
+  },
+  {
+    id: 'silver-bridal-payal',
+    sku: 'SK-S925-201',
+    name: 'Mayur 925 Silver Payal Set',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Women',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 65.0,
+    netWeightG: 65.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Oxidized floral-link bridal anklets crafted in solid 925 sterling silver with softly toned ghungroo clusters and S-hook closure.',
+    dimensions: 'Length 26 cm (pair) · Free size link',
+    image: '/src/assets/images/product_silver_payal_anklet_1797958746461.jpg',
+    inStock: true,
+    tag: 'Payal',
+  },
+  {
+    id: 'silver-bichiya-pair',
+    sku: 'SK-S925-208',
+    name: 'Suhag 925 Silver Bichiya Pair',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Women',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 12.0,
+    netWeightG: 12.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Traditional adjustable pair of floral-embossed 925 sterling silver toe rings (bichiya) finished in soft antique silver polish.',
+    dimensions: 'Adjustable open band · Pair of 2',
+    image: '/src/assets/images/product_silver_bichiya_1797967499898.jpg',
+    inStock: true,
+    tag: 'Bichiya',
+  },
+  {
+    id: 'silver-pooja-thali',
+    sku: 'SK-S925-202',
+    name: 'Aarti Chased Silver Pooja Thali',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Unisex',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 240.0,
+    netWeightG: 240.0,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Mirror-polished engraved ceremonial thali paired with matching diya and kumkum katori, presented in a velvet heirloom box.',
+    dimensions: 'Diameter 22 cm · 3-piece set',
+    image: '/src/assets/images/product_silver_pooja_thali_1797958746773.jpg',
+    inStock: true,
+  },
+  {
+    id: 'silver-signet-ring',
+    sku: 'SK-S925-203',
+    name: 'Surya 925 Silver Ring (Men/Women)',
+    category: 'silver_925',
+    categoryLabel: '925 Silver',
+    gender: 'Unisex',
+    purity: '925 Sterling',
+    hallmark: '925 Assayed',
+    grossWeightG: 14.5,
+    netWeightG: 14.5,
+    metalRatePerG: METAL_RATES.silver925,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Minimalist comfort-fit band milled from heavy-gauge 925 sterling silver with brushed matte shoulders and rhodium anti-tarnish coat.',
+    dimensions: 'Band width 6 mm · Sizes 14–22',
+    motif: 'ring',
+    inStock: true,
+  },
+];
+
+export interface OrderUnitEconomics {
+  metalValue: number;
+  makingCharge: number;
+  preTaxPrice: number;
+  gstAmount: number;
+  finalPrice: number;
+  bvValue: number;
+  capAdded: number;
+  dailyCapAdded: number;
+  karigarCost: number;
+  franchiseCost: number;
+  packingCost: number;
+  netMakingMargin: number;
+  dailyPoolContribution: number;
+  companyNetProfit: number;
+}
+
+export function computeOrderUnitEconomics(
+  metalValue: number,
+  makingCharge: number
+): OrderUnitEconomics {
+  const preTaxPrice = metalValue + makingCharge;
+  const gstAmount = Math.round(preTaxPrice * GST_RATE);
+  const finalPrice = preTaxPrice + gstAmount;
+  // Finalized Lira Gold Rule: Making-Only 100% BV & 2× Making Lifetime Cap (10% Daily Cap)
+  const bvValue = Math.round(makingCharge * DEFAULT_BV_PCT);
+  const capAdded = Math.round(makingCharge * MAKING_CAP_MULTIPLIER);
+  const dailyCapAdded = Math.round(capAdded * DAILY_CAP_PCT);
+
+  // Zero-Loss Net Making Economics (Company Dynamic UPI QR = ₹0 gateway fee)
+  const karigarCost = Math.round(metalValue * KARIGAR_COST_PCT);
+  const franchiseCost =
+    Math.round(preTaxPrice * FRANCHISE_MARGIN_PCT) + (preTaxPrice > 0 ? FRANCHISE_DELIVERY_RS : 0);
+  const packingCost = preTaxPrice > 0 ? Math.min(PACKING_BULK_TRANSIT_RS, Math.round(makingCharge * 0.25)) : 0;
+  const netMakingMargin = Math.max(0, makingCharge - karigarCost - franchiseCost - packingCost);
+  const dailyPoolContribution = Math.round(netMakingMargin * NET_MAKING_POOL_PCT);
+  const companyNetProfit = netMakingMargin - dailyPoolContribution;
+
+  return {
+    metalValue,
+    makingCharge,
+    preTaxPrice,
+    gstAmount,
+    finalPrice,
+    bvValue,
+    capAdded,
+    dailyCapAdded,
+    karigarCost,
+    franchiseCost,
+    packingCost,
+    netMakingMargin,
+    dailyPoolContribution,
+    companyNetProfit,
+  };
+}
+
+export function computeProductPrice(product: JewelleryProduct): OrderUnitEconomics {
+  const metalValue = Math.round(product.netWeightG * product.metalRatePerG);
+  const makingCharge = Math.round(metalValue * (product.makingChargePct / 100));
+  return computeOrderUnitEconomics(metalValue, makingCharge);
+}
+
+// Sigma Six (SigmaEcosystemSingle.sol) verified core constants:
+// PLAN_SPONSOR_BPS = 500 (5% Direct)
+// MATCHING_BPS = 500 (5% 1:1 Binary Matching)
+// DAILY_MATCH_CAP_BPS = 1000 (10% of active 100% life cap per day)
+// MAX_LEVELS = 20 (upline volume & member tracking depth; NO separate 12% level pool)
+export const MAX_LEVELS = 20;
+
+export interface LevelDepthSpec {
+  level: number;
+  maxMembers: number;
+  tierLabel: string;
+}
+
+export const LEVEL_20_DEPTHS: LevelDepthSpec[] = Array.from({ length: MAX_LEVELS }, (_, i) => {
+  const level = i + 1;
+  const maxMembers = Math.pow(2, level);
+  const tierLabel =
+    level <= 2
+      ? 'Foundation'
+      : level <= 5
+        ? 'Core Team'
+        : level <= 10
+          ? 'Growth Depth'
+          : level <= 15
+            ? 'Expansion Depth'
+            : 'Apex Depth';
+  return { level, maxMembers, tierLabel };
+});
+
+export interface CappingSimulationResult {
+  selfMaking: number;
+  lifetimeCap: number;
+  dailyCap: number;
+  matchedBV: number;
+  companyOrderCount: number;
+  totalDailyPool: number;
+  directPoolSlice: number;
+  matchPoolSlice: number;
+  companyFixedProfit: number;
+  netMakingPerOrder: number;
+  userWeightedMatchRaw: number;
+  payableMatchingToday: number;
+  matchingOverflowFlushed: number;
+  carryLeftBV: number;
+  carryRightBV: number;
+  daysToMaxCap: number | null;
+}
+
+export function simulatePlanEarnings(params: {
+  selfGoldValue: number;
+  leftMakingBV: number;
+  rightMakingBV: number;
+  dailyOrders: number;
+  totalMatchedBVToday: number;
+}): CappingSimulationResult {
+  const selfMaking = Math.round(Math.max(0, params.selfGoldValue) * (FLAT_MAKING_PCT / 100));
+  const unitEcon = computeOrderUnitEconomics(Math.round(Math.max(0, params.selfGoldValue)), selfMaking);
+  const lifetimeCap = unitEcon.capAdded; // 2× Making Charge
+  const dailyCap = unitEcon.dailyCapAdded; // 10% of 2× Making = 20% of Making/day
+
+  // Daily Zero-Loss Making Pool across company orders (using ₹1L gold ref unit per order)
+  const refUnit = computeOrderUnitEconomics(100000, Math.round(100000 * (FLAT_MAKING_PCT / 100)));
+  const companyOrderCount = Math.max(1, Math.round(params.dailyOrders));
+  const totalDailyPool = refUnit.dailyPoolContribution * companyOrderCount;
+  const companyFixedProfit = refUnit.companyNetProfit * companyOrderCount;
+  const directPoolSlice = Math.round(totalDailyPool * POOL_DIRECT_SHARE_PCT);
+  const matchPoolSlice = totalDailyPool - directPoolSlice;
+
+  // 20-Level Weighted Binary Matching Share from Today's Matching Pool
+  const matchedBV = Math.min(Math.max(0, params.leftMakingBV), Math.max(0, params.rightMakingBV));
+  const denomBV = Math.max(matchedBV, Math.max(1, params.totalMatchedBVToday));
+  const userWeightedMatchRaw = matchedBV > 0 ? Math.round((matchedBV / denomBV) * matchPoolSlice) : 0;
+
+  // Strictly gated by 10% Daily Cap & 2× Making Lifetime Cap; excess flushes to pool/reserve.
+  const payableMatchingToday = Math.min(userWeightedMatchRaw, dailyCap, lifetimeCap);
+  const matchingOverflowFlushed = Math.max(0, userWeightedMatchRaw - payableMatchingToday);
+  const carryLeftBV = Math.max(0, params.leftMakingBV - matchedBV);
+  const carryRightBV = Math.max(0, params.rightMakingBV - matchedBV);
+  const daysToMaxCap =
+    payableMatchingToday > 0 ? Math.ceil(lifetimeCap / payableMatchingToday) : null;
+
+  return {
+    selfMaking,
+    lifetimeCap,
+    dailyCap,
+    matchedBV,
+    companyOrderCount,
+    totalDailyPool,
+    directPoolSlice,
+    matchPoolSlice,
+    companyFixedProfit,
+    netMakingPerOrder: refUnit.netMakingMargin,
+    userWeightedMatchRaw,
+    payableMatchingToday,
+    matchingOverflowFlushed,
+    carryLeftBV,
+    carryRightBV,
+    daysToMaxCap,
+  };
+}
+
+export interface FranchiseTierSpec {
+  tier: FranchiseTier;
+  title: string;
+  titleHi: string;
+  stockDeposit: number;
+  marginPct: number;
+  deliveryShareRs: number;
+  area: string;
+  responsibilities: string;
+}
+
+export const SINGLE_FRANCHISE_SPEC: FranchiseTierSpec = {
+  tier: 'direct',
+  title: 'Direct Company Franchise',
+  titleHi: 'Single Direct Franchise (Company se Seedha)',
+  stockDeposit: 200000,
+  marginPct: 2.0,
+  deliveryShareRs: 150,
+  area: '250–400 sq ft secure outlet',
+  responsibilities:
+    'Receives BIS hallmarked gold & 925 silver directly from Company Vault with zero middlemen. Handles customer verification, counter pickup, COD collection, and local delivery at a lean 2.0% margin.',
+};
+
+export const FRANCHISE_TIERS: FranchiseTierSpec[] = [SINGLE_FRANCHISE_SPEC];
+
+export const DEFAULT_FRANCHISE_HUBS: FranchiseHub[] = [
+  {
+    hubId: 'hub-jaipur-miroad',
+    name: 'Lira Gold Jaipur Direct',
+    tier: 'direct',
+    city: 'Jaipur',
+    state: 'Rajasthan',
+    pincode: '302001',
+    hours: '10:30 AM – 8:00 PM',
+    marginPct: 2.0,
+    active: true,
+  },
+  {
+    hubId: 'hub-delhi-karolbagh',
+    name: 'Karol Bagh Direct Franchise',
+    tier: 'direct',
+    city: 'New Delhi',
+    state: 'Delhi',
+    pincode: '110005',
+    hours: '11:00 AM – 8:30 PM',
+    marginPct: 2.0,
+    active: true,
+  },
+  {
+    hubId: 'hub-mumbai-zaveri',
+    name: 'Zaveri Bazaar Direct Franchise',
+    tier: 'direct',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    pincode: '400002',
+    hours: '10:00 AM – 8:00 PM',
+    marginPct: 2.0,
+    active: true,
+  },
+  {
+    hubId: 'hub-lucknow-hazratganj',
+    name: 'Hazratganj Direct Franchise',
+    tier: 'direct',
+    city: 'Lucknow',
+    state: 'Uttar Pradesh',
+    pincode: '226001',
+    hours: '10:30 AM – 7:30 PM',
+    marginPct: 2.0,
+    active: true,
+  },
+  {
+    hubId: 'hub-ahmedabad-cgroad',
+    name: 'C.G. Road Direct Franchise',
+    tier: 'direct',
+    city: 'Ahmedabad',
+    state: 'Gujarat',
+    pincode: '380009',
+    hours: '11:00 AM – 8:00 PM',
+    marginPct: 2.0,
+    active: true,
+  },
+  {
+    hubId: 'hub-indore-sarafa',
+    name: 'Sarafa Direct Franchise',
+    tier: 'direct',
+    city: 'Indore',
+    state: 'Madhya Pradesh',
+    pincode: '452002',
+    hours: '11:00 AM – 8:00 PM',
+    marginPct: 2.0,
+    active: true,
+  },
+];
+
+export interface AutoPlacementSlot {
+  parentCode: string;
+  leg: 'left' | 'right';
+  depth: number;
+  rootLeg: 'left' | 'right';
+}
+
+/**
+ * Automatic Binary Placement (Top-to-Bottom, Left-to-Right / Level-Order BFS).
+ * Always selects the first open slot across the tree so spillover benefits all members evenly.
+ */
+export function findNextAutoPlacement(
+  nodes: { partnerCode: string; parentCode: string; leg: 'left' | 'right'; depth: number }[],
+  rootCode: string
+): AutoPlacementSlot {
+  const childrenMap = new Map<string, { left?: string; right?: string }>();
+  const rootLegMap = new Map<string, 'left' | 'right'>();
+
+  // Group direct children under each parentCode
+  for (const node of nodes) {
+    const entry = childrenMap.get(node.parentCode) || {};
+    if (node.leg === 'left' && !entry.left) entry.left = node.partnerCode;
+    if (node.leg === 'right' && !entry.right) entry.right = node.partnerCode;
+    childrenMap.set(node.parentCode, entry);
+  }
+
+  // BFS queue: { code, depth, rootLeg }
+  const queue: { code: string; depth: number; rootLeg: 'left' | 'right' | null }[] = [
+    { code: rootCode, depth: 0, rootLeg: null },
+  ];
+
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    if (current.depth >= 20) continue;
+    const kids = childrenMap.get(current.code) || {};
+
+    if (!kids.left) {
+      return {
+        parentCode: current.code,
+        leg: 'left',
+        depth: current.depth + 1,
+        rootLeg: current.rootLeg || 'left',
+      };
+    }
+    const leftRootLeg = current.rootLeg || 'left';
+    rootLegMap.set(kids.left, leftRootLeg);
+    queue.push({ code: kids.left, depth: current.depth + 1, rootLeg: leftRootLeg });
+
+    if (!kids.right) {
+      return {
+        parentCode: current.code,
+        leg: 'right',
+        depth: current.depth + 1,
+        rootLeg: current.rootLeg || 'right',
+      };
+    }
+    const rightRootLeg = current.rootLeg || 'right';
+    rootLegMap.set(kids.right, rightRootLeg);
+    queue.push({ code: kids.right, depth: current.depth + 1, rootLeg: rightRootLeg });
+  }
+
+  return {
+    parentCode: rootCode,
+    leg: 'left',
+    depth: 1,
+    rootLeg: 'left',
+  };
+}
+
+export function formatINR(amount: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(Math.round(amount));
+}
+
+export function tierDisplayLabel(_tier: FranchiseTier): string {
+  return 'Direct Franchise';
+}
+
+export function statusDisplayLabel(status: string): string {
+  switch (status) {
+    case 'confirmed':
+      return 'Confirmed';
+    case 'preparing':
+      return 'Preparing at Vault';
+    case 'ready_pickup':
+      return 'Ready at Franchise';
+    case 'delivered':
+      return 'Delivered';
+    case 'cancelled':
+      return 'Cancelled';
+    case 'pending':
+      return 'Pending Review';
+    case 'reviewing':
+      return 'In Review';
+    case 'approved':
+      return 'Approved';
+    case 'rejected':
+      return 'Rejected';
+    default:
+      return status;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Svarna Kosh",
+  "description": "Hallmarked 22K gold and 925 sterling silver jewellery storefront with a 20-level direct and 5% binary matching plan, 100% self-buy lifetime cap, 10% daily cap, and franchise delivery network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

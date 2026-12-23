@@ -1,0 +1,459 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'screat123@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isNonNegNum(val, maxVal) {
+      return (val is int || val is float) && val >= 0 && val <= maxVal;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'partnerId', 'displayName', 'email', 'sponsorCode', 'placementLeg',
+          'selfBuyTotal', 'lifetimeCap', 'dailyCap', 'earnedToday', 'totalEarned',
+          'leftBV', 'rightBV', 'carryLeftBV', 'carryRightBV', 'directCount',
+          'selectedHubId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'partnerId', 'displayName', 'email', 'sponsorCode', 'placementLeg',
+          'selfBuyTotal', 'lifetimeCap', 'dailyCap', 'earnedToday', 'totalEarned',
+          'leftBV', 'rightBV', 'carryLeftBV', 'carryRightBV', 'directCount',
+          'selectedHubId', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.partnerId is string && data.partnerId.size() >= 3 && data.partnerId.size() <= 32 &&
+        data.partnerId.matches('^[A-Z0-9\\-]+$') &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.sponsorCode is string && data.sponsorCode.size() <= 32 &&
+        data.placementLeg in ['left', 'right'] &&
+        isNonNegNum(data.selfBuyTotal, 1000000000) &&
+        isNonNegNum(data.lifetimeCap, 2000000000) &&
+        isNonNegNum(data.dailyCap, 200000000) &&
+        isNonNegNum(data.earnedToday, 200000000) &&
+        isNonNegNum(data.totalEarned, 2000000000) &&
+        isNonNegNum(data.leftBV, 1000000000) &&
+        isNonNegNum(data.rightBV, 1000000000) &&
+        isNonNegNum(data.carryLeftBV, 1000000000) &&
+        isNonNegNum(data.carryRightBV, 1000000000) &&
+        isNonNegNum(data.directCount, 100000) &&
+        data.selectedHubId is string && data.selectedHubId.size() <= 64 &&
+        data.lifetimeCap <= (data.selfBuyTotal * 2) &&
+        data.dailyCap >= (data.lifetimeCap * 0.1 - 1) &&
+        data.dailyCap <= (data.lifetimeCap * 0.1 + 1) &&
+        data.totalEarned <= data.lifetimeCap &&
+        data.earnedToday <= data.dailyCap &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderId', 'orderNumber', 'userId', 'customerName', 'phone', 'address', 'city', 'pincode',
+          'hubId', 'hubName', 'paymentMethod', 'sponsorCode', 'placementLeg',
+          'subtotal', 'gstAmount', 'deliveryFee', 'totalAmount', 'capAdded', 'bvAdded',
+          'itemsSummary', 'status', 'deliveryCode', 'deliveryVerified', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderId', 'orderNumber', 'userId', 'customerName', 'phone', 'address', 'city', 'pincode',
+          'hubId', 'hubName', 'paymentMethod', 'sponsorCode', 'placementLeg',
+          'subtotal', 'gstAmount', 'deliveryFee', 'totalAmount', 'capAdded', 'bvAdded',
+          'itemsSummary', 'status', 'deliveryCode', 'deliveryVerified',
+          'paymentRef', 'paymentVerified', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.orderId) &&
+        data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32 &&
+        isValidId(data.userId) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 20 &&
+        data.address is string && data.address.size() >= 4 && data.address.size() <= 240 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.pincode is string && data.pincode.size() >= 4 && data.pincode.size() <= 12 &&
+        data.hubId is string && data.hubId.size() >= 1 && data.hubId.size() <= 64 &&
+        data.hubName is string && data.hubName.size() >= 1 && data.hubName.size() <= 120 &&
+        data.paymentMethod in ['cod_hub', 'upi_verified', 'gateway_online'] &&
+        data.sponsorCode is string && data.sponsorCode.size() <= 32 &&
+        data.placementLeg in ['left', 'right'] &&
+        isNonNegNum(data.subtotal, 50000000) &&
+        isNonNegNum(data.gstAmount, 5000000) &&
+        isNonNegNum(data.deliveryFee, 50000) &&
+        isNonNegNum(data.totalAmount, 55000000) &&
+        isNonNegNum(data.capAdded, 50000000) &&
+        isNonNegNum(data.bvAdded, 50000000) &&
+        data.itemsSummary is list && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 20 &&
+        data.itemsSummary[0] is string &&
+        data.status in ['confirmed', 'preparing', 'ready_pickup', 'delivered', 'cancelled'] &&
+        data.deliveryCode is string && data.deliveryCode.size() <= 16 &&
+        data.deliveryVerified is bool &&
+        (!('paymentRef' in data) || (data.paymentRef is string && data.paymentRef.size() <= 40)) &&
+        (!('paymentVerified' in data) || data.paymentVerified is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTeamNode(data) {
+      return data.keys().hasAll([
+          'nodeId', 'ownerId', 'partnerName', 'partnerCode', 'parentCode',
+          'leg', 'depth', 'orderValue', 'bvValue', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'nodeId', 'ownerId', 'partnerName', 'partnerCode', 'parentCode',
+          'leg', 'depth', 'orderValue', 'bvValue', 'createdAt'
+        ]) &&
+        isValidId(data.nodeId) &&
+        isValidId(data.ownerId) &&
+        data.partnerName is string && data.partnerName.size() >= 1 && data.partnerName.size() <= 100 &&
+        data.partnerCode is string && data.partnerCode.size() >= 3 && data.partnerCode.size() <= 32 &&
+        data.partnerCode.matches('^[A-Z0-9\\-]+$') &&
+        data.parentCode is string && data.parentCode.size() >= 3 && data.parentCode.size() <= 32 &&
+        data.parentCode.matches('^[A-Z0-9\\-]+$') &&
+        data.leg in ['left', 'right'] &&
+        isNonNegNum(data.depth, 20) && data.depth >= 1 &&
+        isNonNegNum(data.orderValue, 50000000) &&
+        isNonNegNum(data.bvValue, 50000000) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCommissionLog(data) {
+      return data.keys().hasAll([
+          'logId', 'ownerId', 'type', 'note', 'rawAmount',
+          'capApplied', 'paidAmount', 'carryForwardBV', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'logId', 'ownerId', 'type', 'note', 'rawAmount',
+          'capApplied', 'paidAmount', 'carryForwardBV', 'createdAt'
+        ]) &&
+        isValidId(data.logId) &&
+        isValidId(data.ownerId) &&
+        data.type in ['matching', 'direct', 'level', 'self_cap'] &&
+        data.note is string && data.note.size() >= 1 && data.note.size() <= 200 &&
+        isNonNegNum(data.rawAmount, 50000000) &&
+        isNonNegNum(data.capApplied, 50000000) &&
+        isNonNegNum(data.paidAmount, 50000000) &&
+        data.paidAmount <= data.capApplied &&
+        isNonNegNum(data.carryForwardBV, 1000000000) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidFranchiseHub(data) {
+      return data.keys().hasAll([
+          'hubId', 'name', 'tier', 'city', 'state', 'pincode', 'hours', 'marginPct', 'active'
+        ]) &&
+        data.keys().hasOnly([
+          'hubId', 'name', 'tier', 'city', 'state', 'pincode', 'hours', 'marginPct', 'active'
+        ]) &&
+        isValidId(data.hubId) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.tier in ['direct', 'pickup', 'city', 'district', 'state'] &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.state is string && data.state.size() >= 2 && data.state.size() <= 80 &&
+        data.pincode is string && data.pincode.size() >= 4 && data.pincode.size() <= 12 &&
+        data.hours is string && data.hours.size() >= 2 && data.hours.size() <= 80 &&
+        isNonNegNum(data.marginPct, 25) &&
+        data.active is bool;
+    }
+
+    function isValidFranchiseApplication(data) {
+      return data.keys().hasAll([
+          'appId', 'applicantId', 'applicantName', 'phone', 'email', 'city', 'state', 'pincode',
+          'tier', 'investmentReady', 'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'appId', 'applicantId', 'applicantName', 'phone', 'email', 'city', 'state', 'pincode',
+          'tier', 'investmentReady', 'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.appId) &&
+        isValidId(data.applicantId) &&
+        data.applicantName is string && data.applicantName.size() >= 2 && data.applicantName.size() <= 100 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 20 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.state is string && data.state.size() >= 2 && data.state.size() <= 80 &&
+        data.pincode is string && data.pincode.size() >= 4 && data.pincode.size() <= 12 &&
+        data.tier in ['direct', 'pickup', 'city', 'district', 'state'] &&
+        isNonNegNum(data.investmentReady, 500000000) &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.status in ['pending', 'reviewing', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Users collection (PII isolated to owner or admin)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().selfBuyTotal == 0 &&
+        incoming().totalEarned == 0 &&
+        incoming().earnedToday == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().partnerId == existing().partnerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            request.auth.uid == userId && (
+              // Action 1: Update preferences / hub / sponsor / leg
+              incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'sponsorCode', 'placementLeg', 'selectedHubId', 'updatedAt']) ||
+              // Action 2: Self-buy capping upgrade + order sync
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'selfBuyTotal', 'lifetimeCap', 'dailyCap', 'sponsorCode', 'placementLeg', 'selectedHubId', 'updatedAt'
+                ]) &&
+                incoming().selfBuyTotal >= existing().selfBuyTotal
+              ) ||
+              // Action 3: Binary placement & matching commission ledger sync
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'leftBV', 'rightBV', 'carryLeftBV', 'carryRightBV', 'directCount',
+                  'earnedToday', 'totalEarned', 'updatedAt'
+                ]) &&
+                incoming().totalEarned >= existing().totalEarned &&
+                incoming().leftBV >= existing().leftBV &&
+                incoming().rightBV >= existing().rightBV
+              )
+            )
+          )
+        );
+      allow delete: if false;
+    }
+
+    // Orders collection (owner or admin)
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().orderId == orderId &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'confirmed' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().orderId == existing().orderId &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'deliveryCode', 'deliveryVerified', 'paymentRef', 'paymentVerified', 'updatedAt'])) ||
+          (
+            // Action: Submit IMPS/NEFT/RTGS/UPI UTR Reference (unverified until Admin confirms bank credit)
+            existing().userId == request.auth.uid &&
+            incoming().paymentVerified == false &&
+            incoming().paymentRef is string &&
+            incoming().paymentRef.matches('^[A-Z0-9\\-]{6,32}$') &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['paymentRef', 'paymentVerified', 'updatedAt'])
+          ) ||
+          (
+            // Action: Generate 6-digit Franchise Delivery Verification Code
+            existing().userId == request.auth.uid &&
+            existing().status in ['confirmed', 'preparing'] &&
+            incoming().status == 'ready_pickup' &&
+            incoming().deliveryCode.matches('^[0-9]{6}$') &&
+            incoming().deliveryVerified == false &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'deliveryCode', 'deliveryVerified', 'updatedAt'])
+          ) ||
+          (
+            // Action: Verify code & mark delivered (code must match existing generated code)
+            existing().userId == request.auth.uid &&
+            existing().status == 'ready_pickup' &&
+            existing().deliveryCode.matches('^[0-9]{6}$') &&
+            incoming().deliveryCode == existing().deliveryCode &&
+            incoming().status == 'delivered' &&
+            incoming().deliveryVerified == true &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'deliveryVerified', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    // Immutable Duplicate-UTR Registry (prevents reusing the same IMPS/NEFT/RTGS/UPI UTR across orders)
+    match /paymentRefs/{utrKey} {
+      allow get: if isSignedIn() && isValidId(utrKey);
+      allow list: if false;
+      allow create: if isVerified() &&
+        utrKey.matches('^[A-Z0-9\\-]{6,32}$') &&
+        incoming().keys().hasAll(['ownerId', 'orderId', 'createdAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'orderId', 'createdAt']) &&
+        incoming().ownerId == request.auth.uid &&
+        isValidId(incoming().orderId) &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Binary team nodes (owner or admin)
+    match /teamNodes/{nodeId} {
+      allow get: if isSignedIn() && isValidId(nodeId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(nodeId) &&
+        isValidTeamNode(incoming()) &&
+        incoming().nodeId == nodeId &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(nodeId);
+    }
+
+    // Commission logs (owner or admin; append-only)
+    match /commissionLogs/{logId} {
+      allow get: if isSignedIn() && isValidId(logId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(logId) &&
+        isValidCommissionLog(incoming()) &&
+        incoming().logId == logId &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Public non-PII franchise hub directory
+    match /franchises/{franchiseId} {
+      allow get: if isValidId(franchiseId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(franchiseId) && isValidFranchiseHub(incoming()) && incoming().hubId == franchiseId;
+      allow update: if isAdmin() && isValidId(franchiseId) && isValidFranchiseHub(incoming()) && incoming().hubId == existing().hubId;
+      allow delete: if isAdmin() && isValidId(franchiseId);
+    }
+
+    // Private franchise applications (PII strictly owner or admin)
+    match /franchiseApplications/{appId} {
+      allow get: if isSignedIn() && isValidId(appId) && (existing().applicantId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.applicantId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(appId) &&
+        isValidFranchiseApplication(incoming()) &&
+        incoming().appId == appId &&
+        incoming().applicantId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(appId) &&
+        isValidFranchiseApplication(incoming()) &&
+        incoming().appId == existing().appId &&
+        incoming().applicantId == existing().applicantId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        existing().status != 'approved' &&
+        existing().status != 'rejected' &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    function isValidKycRecord(data) {
+      return data.keys().hasAll([
+          'uid', 'partnerId', 'fullName', 'email', 'phone', 'panNumber',
+          'aadhaarLast4', 'bankAccount', 'ifscCode', 'upiId', 'city',
+          'status', 'adminNote', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'partnerId', 'fullName', 'email', 'phone', 'panNumber',
+          'aadhaarLast4', 'bankAccount', 'ifscCode', 'upiId', 'city',
+          'status', 'adminNote', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.partnerId is string && data.partnerId.size() >= 3 && data.partnerId.size() <= 32 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 20 &&
+        data.panNumber is string && data.panNumber.matches('^[A-Z]{5}[0-9]{4}[A-Z]{1}$') &&
+        data.aadhaarLast4 is string && data.aadhaarLast4.matches('^[0-9]{4}$') &&
+        data.bankAccount is string && data.bankAccount.size() <= 24 &&
+        data.ifscCode is string && (data.ifscCode == '' || data.ifscCode.matches('^[A-Z]{4}0[A-Z0-9]{6}$')) &&
+        data.upiId is string && data.upiId.size() <= 80 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.status in ['pending', 'verified', 'rejected'] &&
+        data.adminNote is string && data.adminNote.size() <= 240 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Private KYC records (owner or admin; Aadhaar stored strictly as last 4 digits only)
+    match /kycRecords/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidKycRecord(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().adminNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidKycRecord(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+          ) ||
+          (
+            request.auth.uid == userId &&
+            existing().status != 'verified' &&
+            incoming().status == 'pending' &&
+            incoming().adminNote == '' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'phone', 'panNumber', 'aadhaarLast4',
+              'bankAccount', 'ifscCode', 'upiId', 'city', 'status', 'adminNote', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if false;
+    }
+
+    // Admins registry (read own doc only; never client writable)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}
