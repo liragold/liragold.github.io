@@ -1,4 +1,17 @@
 import { FranchiseHub, FranchiseTier, JewelleryProduct } from '../types';
+import imgBridalNecklace from '../assets/images/hero_gold_heritage_necklace_1797958744345.jpg';
+import imgGoldJhumka from '../assets/images/product_gold_jhumka_earrings_1797958744826.jpg';
+import imgGoldBangles from '../assets/images/product_gold_bangles_pair_1797958746272.jpg';
+import imgGoldChain from '../assets/images/product_gold_chain_1797967473151.jpg';
+import imgGoldBracelet from '../assets/images/product_gold_bracelet_1797967473957.jpg';
+import imgGoldNosepin from '../assets/images/product_gold_nosepin_1797967498927.jpg';
+import imgGoldCoin from '../assets/images/product_gold_coin_24k_1797958746068.jpg';
+import imgSilverWatch from '../assets/images/product_silver_watch_1797967473760.jpg';
+import imgSilverBottle from '../assets/images/product_silver_bottle_1797967474948.jpg';
+import imgSilverPen from '../assets/images/product_silver_pen_1797967497562.jpg';
+import imgSilverPayal from '../assets/images/product_silver_payal_anklet_1797958746461.jpg';
+import imgSilverBichiya from '../assets/images/product_silver_bichiya_1797967499898.jpg';
+import imgSilverThali from '../assets/images/product_silver_pooja_thali_1797958746773.jpg';
 
 export const METAL_RATES = {
   gold9k: 3010,
@@ -42,7 +55,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Hand-set polki filigree necklace framed in heirloom 22K yellow gold with fine seed-pearl drops. Ideal for bridal trousseaus and high-value cap activation.',
     dimensions: 'Length 44 cm · Adjustable silk dori',
-    image: '/src/assets/images/hero_gold_heritage_necklace_1797958744345.jpg',
+    image: imgBridalNecklace,
     inStock: true,
     tag: 'Signature',
   },
@@ -62,7 +75,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Sculpted bell jhumka earrings carved in antique matte 22K gold with subtle ruby-emerald floral crowns and delicate pearl fringe.',
     dimensions: 'Height 4.8 cm · Push-back clasp',
-    image: '/src/assets/images/product_gold_jhumka_earrings_1797958744826.jpg',
+    image: imgGoldJhumka,
     inStock: true,
   },
   {
@@ -81,7 +94,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Strong everyday hinged bridal kangan bangles crafted in 18K (750) yellow gold with crisp diamond-cut jaali engraving and reinforced screw lock.',
     dimensions: 'Size 2.4 / 2.6 · Width 11 mm',
-    image: '/src/assets/images/product_gold_bangles_pair_1797958746272.jpg',
+    image: imgGoldBangles,
     inStock: true,
     tag: 'Kangan',
   },
@@ -121,7 +134,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Bold everyday rope-link men’s chain drawn in 14K (585) gold with satin chamfered links and hallmarked lobster clasp.',
     dimensions: 'Length 55 cm · Gauge 3.0 mm',
-    image: '/src/assets/images/product_gold_chain_1797967473151.jpg',
+    image: imgGoldChain,
     inStock: true,
     tag: 'Chain · Men',
   },
@@ -161,7 +174,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Heavy-gauge 18K yellow gold curb-link bracelet with brushed satin box clasp and double safety lock.',
     dimensions: 'Length 21 cm · Width 7.5 mm',
-    image: '/src/assets/images/product_gold_bracelet_1797967473957.jpg',
+    image: imgGoldBracelet,
     inStock: true,
     tag: 'Bracelet · Men',
   },
@@ -201,7 +214,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Delicate five-petal floral nose pin sculpted in 18K hallmarked gold with a sparkling bezel-set centre accent and secure screw back.',
     dimensions: 'Diameter 5.5 mm · Screw-post fit',
-    image: '/src/assets/images/product_gold_nosepin_1797967498927.jpg',
+    image: imgGoldNosepin,
     inStock: true,
     tag: 'Nose Pin',
   },
@@ -261,7 +274,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Accessible 9K (375) real gold medallion embossed with a frosted lotus motif—built for everyday wear and starter cap activation.',
     dimensions: 'Diameter 22 mm · Bail fits 3 mm chain',
-    image: '/src/assets/images/product_gold_coin_24k_1797958746068.jpg',
+    image: imgGoldCoin,
     inStock: true,
     tag: 'Entry Gold',
   },
@@ -281,7 +294,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Hand-finished 925 sterling silver case and link bracelet men’s timepiece with crisp sunburst dial and Japanese quartz movement.',
     dimensions: 'Dial 40 mm · Adjustable silver strap',
-    image: '/src/assets/images/product_silver_watch_1797967473760.jpg',
+    image: imgSilverWatch,
     inStock: true,
     tag: 'Watch · Men',
   },
@@ -321,7 +334,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Leak-proof handcrafted 925 sterling silver hydration bottle accented with a finely chased heritage band—ideal for gifting and wellness.',
     dimensions: 'Capacity 750 ml · Screw-seal cap',
-    image: '/src/assets/images/product_silver_bottle_1797967474948.jpg',
+    image: imgSilverBottle,
     inStock: true,
     tag: 'Silver Bottle',
   },
@@ -341,7 +354,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Executive herringbone-engraved 925 sterling silver fountain/roller pen presented in a velvet keepsake box.',
     dimensions: 'Length 13.8 cm · Refillable nib',
-    image: '/src/assets/images/product_silver_pen_1797967497562.jpg',
+    image: imgSilverPen,
     inStock: true,
     tag: 'Silver Pen',
   },
@@ -361,7 +374,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Oxidized floral-link bridal anklets crafted in solid 925 sterling silver with softly toned ghungroo clusters and S-hook closure.',
     dimensions: 'Length 26 cm (pair) · Free size link',
-    image: '/src/assets/images/product_silver_payal_anklet_1797958746461.jpg',
+    image: imgSilverPayal,
     inStock: true,
     tag: 'Payal',
   },
@@ -381,7 +394,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Traditional adjustable pair of floral-embossed 925 sterling silver toe rings (bichiya) finished in soft antique silver polish.',
     dimensions: 'Adjustable open band · Pair of 2',
-    image: '/src/assets/images/product_silver_bichiya_1797967499898.jpg',
+    image: imgSilverBichiya,
     inStock: true,
     tag: 'Bichiya',
   },
@@ -401,7 +414,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     description:
       'Mirror-polished engraved ceremonial thali paired with matching diya and kumkum katori, presented in a velvet heirloom box.',
     dimensions: 'Diameter 22 cm · 3-piece set',
-    image: '/src/assets/images/product_silver_pooja_thali_1797958746773.jpg',
+    image: imgSilverThali,
     inStock: true,
   },
   {
