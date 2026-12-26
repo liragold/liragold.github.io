@@ -3,6 +3,7 @@ import { FranchiseHub, JewelleryProduct } from '../types';
 import {
   computeProductPrice,
   formatINR,
+  getJewellerySpecs,
   tierDisplayLabel,
 } from '../data/catalog';
 
@@ -26,6 +27,7 @@ export function ProductDetailDrawer({
   if (!product) return null;
   const price = computeProductPrice(product);
   const dailyCapAdded = price.dailyCapAdded;
+  const specs = getJewellerySpecs(product);
 
   return (
     <div
@@ -51,20 +53,34 @@ export function ProductDetailDrawer({
             </button>
           </div>
 
-          <div className="aspect-[4/3] w-full bg-[#f2efe9] overflow-hidden border-b border-[#e4ddd0]">
-            {product.image ? (
-              <img
-                src={product.image}
-                alt={product.name}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#f2efe9] to-[#e7e0d2]">
-                <span className="font-display text-4xl text-[#8c661c]">{product.purity}</span>
-                <span className="text-xs text-[#5c564b] mt-2">{product.hallmark}</span>
-              </div>
-            )}
+          <div className="bg-gradient-to-b from-[#fbf7ef] via-[#f4ecdd] to-[#fbf7ef] border-b border-[#e4ddd0] px-6 py-6 space-y-4">
+            <div className="text-center space-y-0.5">
+              <p className="font-display text-2xl tracking-[0.28em] uppercase text-[#8c661c]">
+                Lira Gold
+              </p>
+              <p className="text-[10px] tracking-[0.22em] uppercase text-[#6e6454]">
+                BIS Hallmarked Atelier
+              </p>
+            </div>
+            <div className="aspect-square max-w-[360px] mx-auto w-full bg-[#f2efe9] overflow-hidden border border-[#e0d6c3] shadow-xs">
+              {product.image ? (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#f2efe9] to-[#e7e0d2]">
+                  <span className="font-display text-4xl text-[#8c661c]">{product.purity}</span>
+                  <span className="text-xs text-[#5c564b] mt-2">{product.hallmark}</span>
+                </div>
+              )}
+            </div>
+            <div className="text-center font-mono text-xs text-[#5c4f3a] tabular-nums space-y-0.5">
+              <p>P - {specs.purityCode} | GW - {specs.gw} g</p>
+              <p>SW - {specs.sw} g | NW - {specs.nw} g</p>
+            </div>
           </div>
 
           <div className="p-6 md:p-8 space-y-6">
@@ -139,7 +155,7 @@ export function ProductDetailDrawer({
 
             {/* Specifications */}
             <div className="space-y-1.5 text-xs text-[#5c564b] border-t border-[#e4ddd0] pt-5">
-              <p>Gross Weight: {product.grossWeightG}g · Net Weight: {product.netWeightG}g</p>
+              <p>Gross Weight: {specs.gw}g · Stone Weight: {specs.sw}g · Net Weight: {specs.nw}g</p>
               <p>Dimensions: {product.dimensions}</p>
             </div>
 

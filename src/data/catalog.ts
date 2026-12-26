@@ -1,5 +1,7 @@
 import { FranchiseHub, FranchiseTier, JewelleryProduct, StoreCategoryFilter } from '../types';
 import imgBridalNecklace from '../assets/images/hero_gold_heritage_necklace_1797958744345.jpg';
+import imgRamGoldRing9k from '../assets/images/ram_gold_ring_9k_1798270990683.jpg';
+import imgCrescentMangalsutra18k from '../assets/images/crescent_mangalsutra_18k_1798270991791.jpg';
 import imgKoreanRingMale from '../assets/images/korean_ring_male_1798037418362.jpg';
 import imgKoreanRingFemale from '../assets/images/korean_ring_female_1798037418915.jpg';
 import imgKoreanChainMale from '../assets/images/korean_chain_male_1798037418816.jpg';
@@ -74,6 +76,52 @@ export const PRODUCTS: JewelleryProduct[] = [
     collectionStyle: 'heritage',
     inStock: true,
     tag: 'Signature',
+  },
+  {
+    id: 'shri-ram-gold-ring-9k',
+    sku: 'SK-G09-405',
+    name: 'Shri Ram Pavé Men’s Gold Ring (9K)',
+    category: 'gold_9_18k',
+    categoryLabel: '9K Gold',
+    gender: 'Men',
+    productType: 'ring',
+    collectionStyle: 'heritage',
+    purity: '9K (375)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 2.872,
+    stoneWeightG: 0.084,
+    netWeightG: 2.788,
+    metalRatePerG: METAL_RATES.gold9k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Sculpted satin-finish 9K hallmarked yellow gold signet ring featuring embossed Devanagari "राम" plaque framed by rhodium-tipped micro-pavé accent stones and fluted shoulders.',
+    dimensions: 'Face width 11 mm · Sizes 16–24',
+    image: imgRamGoldRing9k,
+    inStock: true,
+    tag: 'Devotional · Ring',
+  },
+  {
+    id: 'crescent-mangalsutra-18k',
+    sku: 'SK-G18-406',
+    name: 'Crescent Stone Mangalsutra Pendant (18K)',
+    category: 'gold_9_18k',
+    categoryLabel: '18K Gold',
+    gender: 'Women',
+    productType: 'pendant',
+    collectionStyle: 'heritage',
+    purity: '18K (750)',
+    hallmark: 'BIS HUID Certified',
+    grossWeightG: 1.918,
+    stoneWeightG: 0.173,
+    netWeightG: 1.745,
+    metalRatePerG: METAL_RATES.gold18k,
+    makingChargePct: FLAT_MAKING_PCT,
+    description:
+      'Graceful crescent tanmaniya mangalsutra pendant crafted in 18K hallmarked gold with dual black-bead chain loops, micro-pavé arch, ribbed gold filigree, and sparkling pear-drop charm.',
+    dimensions: 'Span 34 mm · Fits dual-strand black bead chain',
+    image: imgCrescentMangalsutra18k,
+    inStock: true,
+    tag: 'Mangalsutra · 18K',
   },
   {
     id: 'seoul-matte-mens-ring',
@@ -670,6 +718,33 @@ export function matchesStoreCategory(
     return product.category === 'silver_925';
   }
   return true;
+}
+
+export function getJewellerySpecs(product: JewelleryProduct): {
+  purityCode: string;
+  gw: string;
+  sw: string;
+  nw: string;
+} {
+  const purityCode = product.purity.includes('9K')
+    ? '9CT'
+    : product.purity.includes('14K')
+      ? '14CT'
+      : product.purity.includes('18K')
+        ? '18CT'
+        : product.purity.includes('22K')
+          ? '22CT'
+          : '925';
+  const rawSw =
+    typeof product.stoneWeightG === 'number'
+      ? product.stoneWeightG
+      : Math.max(0, product.grossWeightG - product.netWeightG);
+  return {
+    purityCode,
+    gw: product.grossWeightG.toFixed(3),
+    sw: rawSw.toFixed(3),
+    nw: product.netWeightG.toFixed(3),
+  };
 }
 
 export interface OrderUnitEconomics {

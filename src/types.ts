@@ -25,6 +25,7 @@ export interface JewelleryProduct {
   hallmark: string;
   grossWeightG: number;
   netWeightG: number;
+  stoneWeightG?: number;
   metalRatePerG: number;
   makingChargePct: number;
   description: string;

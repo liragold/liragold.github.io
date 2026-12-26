@@ -7,6 +7,7 @@ import {
   STORE_CATEGORY_FILTERS,
   computeProductPrice,
   formatINR,
+  getJewellerySpecs,
   matchesStoreCategory,
 } from '../data/catalog';
 
@@ -281,30 +282,39 @@ export function StoreView({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {filteredProducts.map((product) => {
             const price = computeProductPrice(product);
+            const specs = getJewellerySpecs(product);
             return (
               <article
                 key={product.id}
                 className="flex flex-col bg-white border border-[#e4ddd0] transition-transform duration-200 ease-settle hover:-translate-y-0.5"
               >
                 <div
-                  className="aspect-[4/3] w-full bg-[#f2efe9] overflow-hidden cursor-pointer border-b border-[#e4ddd0]"
+                  className="bg-gradient-to-b from-[#fbf7ef] via-[#f6efe2] to-[#fbf7ef] px-4 pt-3 pb-3 border-b border-[#e4ddd0] cursor-pointer space-y-2.5 group"
                   onClick={() => onOpenProduct(product)}
                 >
-                  {product.image ? (
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <AtelierMotif motif={product.motif} />
-                  )}
+                  <p className="text-center font-display text-[13px] tracking-[0.26em] uppercase text-[#8c661c]">
+                    Lira Gold
+                  </p>
+                  <div className="aspect-[4/3] w-full bg-[#f2efe9] overflow-hidden border border-[#e7dfd0]">
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <AtelierMotif motif={product.motif} />
+                    )}
+                  </div>
+                  <p className="text-center font-mono text-[10px] tracking-[0.04em] text-[#5c564b] tabular-nums whitespace-nowrap overflow-hidden text-ellipsis">
+                    P-{specs.purityCode} | GW-{specs.gw}g | SW-{specs.sw}g | NW-{specs.nw}g
+                  </p>
                 </div>
                 <div className="p-5 flex flex-col flex-1 justify-between gap-4">
                   <div className="space-y-1.5">
                     <p className="text-xs text-[#5c564b]">
-                      {product.categoryLabel} · {product.netWeightG}g Net
+                      {product.categoryLabel}
                       {product.gender ? ` · ${product.gender}` : ''}
                       {product.tag ? ` · ${product.tag}` : ''}
                     </p>
